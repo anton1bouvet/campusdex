@@ -1,0 +1,55 @@
+[project]
+name = "monapp"
+version = "0.1.0"
+description = "Projet RA-05-08 - Qualite de developpement"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "httpx>=0.28",        # requis par fastapi.testclient
+    "ruff>=0.8",
+    "black>=24.10",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+markers = [
+    "integration: test qui a besoin d'une vraie base de donnees (lent)",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/monapp"]
+
+[tool.coverage.report]
+# La couverture est exigee sur le metier, pas sur les adapters.
+omit = [
+    "src/monapp/infrastructure/*",
+    "src/monapp/interfaces/*",
+    "src/monapp/config.py",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

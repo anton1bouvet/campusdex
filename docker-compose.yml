@@ -1,0 +1,22 @@
+# Base de donnees locale. Inutilisee jusqu'a la seance 3, mais prete.
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: monapp
+      POSTGRES_USER: monapp
+      # En local uniquement. En CI et en production, ce mot de passe vient
+      # d'une variable d'environnement - jamais d'un fichier du depot.
+      POSTGRES_PASSWORD: monapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monapp"]
+      interval: 5s
+      retries: 5
+
+volumes:
+  pgdata:
