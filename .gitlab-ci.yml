@@ -79,8 +79,6 @@ typage:
 tests:
   stage: test
   image: python:3.12-slim
-  rules:
-    - when: never        # <-- SUPPRIMER CES DEUX LIGNES EN SEANCE 2
   services:
     - name: postgres:16
       alias: db
@@ -123,8 +121,6 @@ sonarqube:
   image:
     name: sonarsource/sonar-scanner-cli:latest
     entrypoint: [""]
-  rules:
-    - when: never        # <-- SUPPRIMER CES DEUX LIGNES EN SEANCE 4
   needs:
     - job: tests
       artifacts: true
