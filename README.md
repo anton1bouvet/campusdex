@@ -1,0 +1,143 @@
+# CampusDex
+
+## Présentation
+
+CampusDex est une application de collection de cartes numériques représentant différents éléments de l’IUT, comme les enseignants, les lieux ou les objets.
+
+Le projet repose sur deux aspects :
+- Un catalogue inspiré d’un Pokédex, permettant de découvrir les cartes et de consulter leurs informations.
+- Une collection personnelle, avec pour objectif de réunir toutes les cartes du catalogue.
+
+## Périmètre actuel
+
+La version actuelle du projet se concentre sur la consultation du catalogue et le suivi des collections.
+
+L’achat et l’ouverture de boosters, les échanges entre collectionneurs et les combats ne font pas partie de ce périmètre. Les statistiques sont des informations associées aux cartes ; elles ne sont pas utilisées pour un système de combat dans cette version.
+
+## Fonctionnalités prévues
+
+### Collectionneur
+
+Le collectionneur peut :
+- Consulter le catalogue et les fiches des cartes.
+- Filtrer les cartes par catégorie.
+- Consulter sa collection, ses doublons et ses cartes manquantes.
+- Suivre sa progression.
+
+### Administrateur
+
+L’administrateur peut :
+- Créer des cartes dans le catalogue.
+- Modifier les cartes existantes.
+
+## Organisation des données
+
+### Carte du catalogue
+
+Une carte du catalogue définit les informations communes à tous ses exemplaires :
+- Numéro.
+- Nom.
+- Description.
+- Catégorie.
+- Matière.
+- Rareté.
+- Statistiques.
+
+Les catégories comprennent notamment les enseignants, les lieux et les objets.
+
+Chaque carte possède une rareté parmi les suivantes :
+- Commune.
+- Rare.
+- Épique.
+- Légendaire.
+
+### Exemplaire de carte
+
+Un exemplaire est une occurrence individuelle d’une carte du catalogue, possédée par un collectionneur. Il possède un identifiant et une date d’obtention.
+
+Plusieurs exemplaires peuvent correspondre à une même carte du catalogue.
+
+### Collection
+
+Une collection appartient à un collectionneur et contient ses exemplaires.
+
+- Chaque exemplaire correspond à une seule carte du catalogue.
+- Chaque exemplaire possède un seul propriétaire à un instant donné.
+
+## Règles métier
+
+1. Une même carte du catalogue peut exister en plusieurs exemplaires.
+2. Un collectionneur peut posséder plusieurs exemplaires d’une même carte. Les exemplaires supplémentaires sont des doublons.
+3. Une carte est considérée comme manquante si le collectionneur n’en possède aucun exemplaire.
+4. La progression correspond à la proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue.
+5. Les doublons n’augmentent pas la progression.
+
+## Évolution envisagée
+
+L’obtention de cartes par l’ouverture de boosters sera implémentée ultérieurement.
+
+Dans cette évolution, la rareté influencera les probabilités d’obtention : les cartes communes seront plus probables à obtenir que les cartes légendaires. Les probabilités exactes restent à définir.
+
+## Précautions sur le contenu
+
+Les cartes représentant des enseignants doivent rester bienveillantes.
+
+***
+
+## Documentation
+
+- [Glossaire](docs/GLOSSAIRE.md) : le vocabulaire du projet, cohérent avec ce README.
+- [Contributing](CONTRIBUTING.md) : nos règles de nommage, de tests, de relecture et les consignes héritées du gabarit.
+
+## Démarrer en 5 commandes
+
+```bash
+git clone <votre-depot> && cd <votre-depot>
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest                      # doit etre vert
+uvicorn main:app --reload   # http://127.0.0.1:8000/docs
+```
+
+### Variante avec uv
+
+Si vous avez [uv](https://docs.astral.sh/uv/) (`curl -LsSf https://astral.sh/uv/install.sh | sh`),
+pas besoin de créer ni d'activer le venv à la main :
+
+```bash
+git clone <votre-depot> && cd <votre-depot>
+uv sync --extra dev                    # cree .venv et installe tout, dev compris
+uv run pytest                          # doit etre vert
+uv run uvicorn main:app --reload       # http://127.0.0.1:8000/docs
+```
+
+`uv run` exécute la commande dans le `.venv` du projet, sans `source`.
+`uv sync` génère un fichier `uv.lock` : **commitez-le**, il fige les versions
+exactes pour toute l'équipe. Pour ajouter une dépendance, utilisez
+`uv add <paquet>` (ou `uv add --optional dev <paquet>` pour un outil de dev)
+plutôt que `pip install` : `pyproject.toml` et `uv.lock` sont mis à jour
+ensemble.
+
+La base de données (`docker compose up -d`) ne sert qu'à partir de la
+séance 3. Inutile d'y toucher avant.
+
+## Raccourcis `make`
+
+Le `Makefile` rejoue en local ce que fait la CI. Il passe par `uv run` si uv
+est installé, sinon il utilise le venv actif.
+
+| Commande | Effet |
+|---|---|
+| `make install` | installe le projet et les outils de dev |
+| `make lint` | ruff + black, comme l'étage `lint` |
+| `make test` | pytest avec couverture, comme l'étage `tests` |
+| `make run` | lance l'API en mode développement |
+| `make docker-build` | construit l'image `monapp:<sha du commit>` |
+| `make docker-run` | construit puis lance l'image sur le port 8000 |
+| `make docker-login` / `make docker-push` | se connecte au registry GitLab et y pousse l'image |
+| `make helm-lint` / `make helm-template` / `make helm-package` | chart Helm du dossier `helm/` |
+| `make helm-login` / `make helm-push` | se connecte au registry et y pousse le chart (OCI) |
+
+**Avant chaque push : `make lint test`.**
+
+`make help` liste toutes les cibles.
