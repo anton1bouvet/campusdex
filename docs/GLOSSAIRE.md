@@ -1,29 +1,39 @@
 # Glossaire de CampusDex
 
-Ce glossaire décrit le vocabulaire du périmètre actuel : le catalogue et les collections.
+Ce glossaire décrit le vocabulaire du périmètre actuel : le catalogue et les collections. La colonne « Code » donne le nom utilisé dans le code, écrit en anglais conformément au CONTRIBUTING.
 
 ## Entités et acteurs
 
-| Terme | Définition |
-|---|---|
-| Collectionneur | Utilisateur qui possède une collection et consulte ses cartes, ses doublons, ses cartes manquantes et sa progression. |
-| Administrateur | Personne qui crée et modifie les cartes du catalogue. |
-| Carte du catalogue | Définition commune d’une carte, comprenant son numéro, son nom, sa description, sa catégorie, sa matière, sa rareté et ses statistiques. |
-| Exemplaire de carte | Occurrence individuelle d’une carte du catalogue, possédée par un collectionneur et associée à un identifiant et à une date d’obtention. |
-| Collection | Ensemble des exemplaires possédés par un collectionneur. |
+| Terme | Définition | Code |
+|---|---|---|
+| Collectionneur | Utilisateur qui possède une collection et consulte ses cartes, ses doublons, ses cartes manquantes et sa progression. | `Collector` |
+| Administrateur | Personne qui crée et modifie les cartes du catalogue. | `Admin` |
+| Carte du catalogue | Définition commune d’une carte, comprenant son numéro, son nom, sa description, sa catégorie, sa matière, sa rareté et ses statistiques. | `Card` |
+| Exemplaire de carte | Occurrence individuelle d’une carte du catalogue, possédée par un collectionneur et associée à un identifiant et à une date d’obtention. | `CardInstance` |
+| Collection | Ensemble des exemplaires possédés par un collectionneur. | `Collection` |
 
 ## Notions et attributs
 
-| Terme | Définition |
-|---|---|
-| Catalogue | Ensemble des cartes existantes dans l’application, indépendamment des exemplaires possédés par les collectionneurs. |
-| Catégorie | Type d’élément représenté par une carte, par exemple un enseignant, un bâtiment, une salle ou un objet. |
-| Matière | Attribut d’une carte dont la signification et les valeurs possibles restent à préciser. |
-| Statistiques | Valeurs associées à une carte. Leur nature reste à définir. Elles ne sont pas utilisées pour des combats dans le périmètre actuel. |
-| Rareté | Classification d’une carte : commune, rare, épique ou légendaire. Elle n’intervient pas dans un mécanisme d’obtention dans le périmètre actuel. |
-| Doublon | Exemplaire supplémentaire d’une carte dont le collectionneur possède déjà un exemplaire. |
-| Carte manquante | Carte du catalogue dont le collectionneur ne possède aucun exemplaire. |
-| Progression | Proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue. Les doublons ne sont pas comptabilisés. |
+| Terme | Définition | Code |
+|---|---|---|
+| Catalogue | Ensemble des cartes existantes dans l’application, indépendamment des exemplaires possédés par les collectionneurs. | `catalog` |
+| Numéro | Identifiant entier d’une carte dans le catalogue, supérieur ou égal à 1 et unique. | `number` |
+| Catégorie | Type d’élément représenté par une carte : enseignant, lieu ou objet. | `Category` (`TEACHER`, `PLACE`, `OBJECT`) |
+| Matière | Discipline associée à une carte, choisie dans une liste fermée : Maths, Gestion, QualitéDev, Frontend, Backend, Algo, Réseau, Virtualisation, Dev Efficace, BDD. Obligatoire pour une carte enseignant, absente pour un lieu ou un objet. | `Subject` |
+| Statistiques | Valeurs chiffrées associées à une carte : points de vie et attaque. Elles ne sont pas utilisées pour des combats dans le périmètre actuel. | `Stats` |
+| Points de vie (PV) | Statistique de résistance d’une carte. Valeur entière strictement positive. | `hp` |
+| Attaque | Statistique de puissance d’une carte. Valeur entière positive ou nulle. | `attack` |
+| Rareté | Classification d’une carte : commune, rare, épique ou légendaire. Elle n’intervient pas dans un mécanisme d’obtention dans le périmètre actuel. | `Rarity` (`COMMON`, `RARE`, `EPIC`, `LEGENDARY`) |
+| Doublon | Exemplaire supplémentaire d’une carte dont le collectionneur possède déjà un exemplaire. | `duplicate` |
+| Carte manquante | Carte du catalogue dont le collectionneur ne possède aucun exemplaire. | `missing_cards` |
+| Progression | Proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue. Les doublons ne sont pas comptabilisés. | `progress` |
+
+## Règles de validité d’une carte
+
+- Le numéro est supérieur ou égal à 1.
+- Le nom n’est pas vide.
+- Une carte enseignant possède une matière.
+- Les PV sont strictement positifs et l’attaque est positive ou nulle.
 
 ## Actions principales
 
