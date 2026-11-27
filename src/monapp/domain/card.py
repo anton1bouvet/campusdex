@@ -16,13 +16,15 @@ class Rarity(Enum):
     EPIC = "epic"
     LEGENDARY = "legendary"
 
+
 class Subject(Enum):
     MATHS = "maths"
     CODE = "code"
     RESEAU = "reseau"
     BDD = "bdd"
-    WEB="web"
+    WEB = "web"
     CYBER = "cyber"
+
 
 @dataclass(frozen=True)
 class Stats:

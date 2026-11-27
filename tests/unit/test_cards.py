@@ -1,13 +1,18 @@
 import pytest
+
 from src.monapp.domain.card import Card, Category, Rarity, Stats
 from src.monapp.domain.errors import InvalidCardError
 
 
 def make_card(**overrides) -> Card:
     data = {
-        "number": 1, "name": "Busson", "description": "Roi de la virtualisation",
-        "category": Category.TEACHER, "subject": "virtualization",
-        "rarity": Rarity.RARE, "stats": Stats(hp=100, attack=30),
+        "number": 1,
+        "name": "Busson",
+        "description": "Roi de la virtualisation",
+        "category": Category.TEACHER,
+        "subject": "virtualization",
+        "rarity": Rarity.RARE,
+        "stats": Stats(hp=100, attack=30),
     }
     return Card(**{**data, **overrides})
 
