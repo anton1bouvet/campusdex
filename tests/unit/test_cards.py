@@ -6,22 +6,6 @@ from src.monapp.domain.errors import CardAlreadyExistsError, CardNotFoundError
 from src.monapp.infrastructure.in_memory_card_repository import InMemoryCardRepository
 
 
-@pytest.fixture
-def make_card():
-
-    def _make_card(**overrides) -> Card:
-        data = {
-            "number": 1,
-            "name": "Busson",
-            "description": "Reseau Boss",
-            "category": Category.TEACHER,
-            "subject": Subject.RESEAU,
-            "rarity": Rarity.RARE,
-            "stats": Stats(hp=100, attack=30),
-        }
-        return Card(**{**data, **overrides})
-
-    return _make_card
 
 
 @pytest.fixture
