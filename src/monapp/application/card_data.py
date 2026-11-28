@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass
 
 from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
@@ -18,7 +17,7 @@ class CardData:
     attack: int
 
     def to_card(self) -> Card:
-        
+
         return Card(
             number=self.number,
             name=self.name,

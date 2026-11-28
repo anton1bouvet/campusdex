@@ -1,4 +1,3 @@
-
 import pytest
 
 from src.monapp.application.create_card import CreateCard

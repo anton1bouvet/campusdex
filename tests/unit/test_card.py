@@ -1,52 +1,30 @@
-# tests/unit/test_in_memory_card_repository.py
 import pytest
 
-from src.monapp.domain.card import Category
-from src.monapp.domain.errors import CardAlreadyExistsError, CardNotFoundError
-from src.monapp.infrastructure.in_memory_card_repository import InMemoryCardRepository
+from src.monapp.domain.card import Rarity, Stats
+from src.monapp.domain.errors import InvalidCardError
 
 
-@pytest.fixture
-def repository() -> InMemoryCardRepository:
-    return InMemoryCardRepository()
+def test_card_is_created_with_valid_data(make_card):
+    card = make_card()
+    assert card.number == 1
+    assert card.rarity is Rarity.RARE
 
 
-def test_get_returns_card_that_was_added(repository, make_card):
-    card = make_card(number=3)
-    repository.add(card)
-    assert repository.get(3) == card
+def test_card_creation_fails_when_number_is_zero(make_card):
+    with pytest.raises(InvalidCardError):
+        make_card(number=0)
 
 
-def test_add_fails_when_number_already_exists(repository, make_card):
-    repository.add(make_card(number=1))
-    with pytest.raises(CardAlreadyExistsError):
-        repository.add(make_card(number=1, name="Autre"))
+def test_card_creation_fails_when_name_is_blank(make_card):
+    with pytest.raises(InvalidCardError):
+        make_card(name="   ")
 
 
-def test_get_fails_when_number_is_unknown(repository):
-    with pytest.raises(CardNotFoundError):
-        repository.get(99)
+def test_teacher_card_creation_fails_without_subject(make_card):
+    with pytest.raises(InvalidCardError):
+        make_card(subject=None)
 
 
-def test_list_all_returns_cards_sorted_by_number(repository, make_card):
-    repository.add(make_card(number=2, name="Leroux"))
-    repository.add(make_card(number=1, name="Busson"))
-    assert [c.number for c in repository.list_all()] == [1, 2]
-
-
-def test_list_all_filters_by_category(repository, make_card):
-    repository.add(make_card(number=1))
-    repository.add(make_card(number=2, category=Category.PLACE, subject=None))
-    places = repository.list_all(Category.PLACE)
-    assert [c.number for c in places] == [2]
-
-
-def test_update_replaces_existing_card(repository, make_card):
-    repository.add(make_card(number=1))
-    repository.update(make_card(number=1, name="Nouveau nom"))
-    assert repository.get(1).name == "Nouveau nom"
-
-
-def test_update_fails_when_number_is_unknown(repository, make_card):
-    with pytest.raises(CardNotFoundError):
-        repository.update(make_card(number=42))
+def test_stats_creation_fails_when_hp_is_not_positive():
+    with pytest.raises(InvalidCardError):
+        Stats(hp=0, attack=10)
