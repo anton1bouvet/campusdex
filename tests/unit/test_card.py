@@ -1,11 +1,9 @@
 # tests/unit/test_in_memory_card_repository.py
 import pytest
 
-from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
+from src.monapp.domain.card import Category
 from src.monapp.domain.errors import CardAlreadyExistsError, CardNotFoundError
 from src.monapp.infrastructure.in_memory_card_repository import InMemoryCardRepository
-
-
 
 
 @pytest.fixture
