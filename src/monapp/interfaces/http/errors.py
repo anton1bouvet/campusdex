@@ -9,5 +9,5 @@ async def _card_not_found(request: Request, error: CardNotFoundError) -> JSONRes
 
 
 def register_error_handlers(app: FastAPI) -> None:
-    
+
     app.add_exception_handler(CardNotFoundError, _card_not_found)
