@@ -78,6 +78,34 @@ L’obtention de cartes par l’ouverture de boosters sera implémentée ultéri
 
 Dans cette évolution, la rareté influencera les probabilités d’obtention : les cartes communes seront plus probables à obtenir que les cartes légendaires. Les probabilités exactes restent à définir.
 
+## API
+
+L'API REST expose le catalogue en lecture seule. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
+
+| Méthode | Route | Description | Codes de retour |
+|---|---|---|---|
+| GET | `/cards` | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
+| GET | `/cards/{number}` | Renvoie la fiche d'une carte. | 200, 404 si le numéro n'existe pas |
+
+Exemple de réponse de `GET /cards/7` :
+
+```json
+{
+  "number": 7,
+  "name": "Busson",
+  "description": "Roi de la virtualisation",
+  "category": "teacher",
+  "subject": "reseau",
+  "rarity": "rare",
+  "hp": 100,
+  "attack": 30
+}
+```
+
+Les erreurs sont renvoyées au format `{"detail": "message"}`.
+
+Pour le moment, le catalogue est stocké en mémoire : il est vide au démarrage et perdu à l'arrêt. La création et la modification de cartes (réservées à l'administrateur) seront ajoutées ensuite.
+
 ## Précautions sur le contenu
 
 Les cartes représentant des enseignants doivent rester bienveillantes.
