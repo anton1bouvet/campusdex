@@ -2,11 +2,22 @@
 
 import pytest
 
+from main import app
 from src.monapp.application.card_data import CardData
+from src.monapp.config import build_container, get_container
 from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
 )
+
+
+@pytest.fixture
+def api_client(client, repository):
+
+    container = build_container(repository)
+    app.dependency_overrides[get_container] = lambda: container
+    yield client
+    app.dependency_overrides.clear()
 
 
 @pytest.fixture
