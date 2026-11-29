@@ -17,39 +17,3 @@ Exemple de la forme que ce fichier prendra (a partir du cours n°3 :
         repo = SqlLoanRepository(create_engine(settings.database_url))
         return Container(borrow=BorrowBook(repo))
 """
-
-from dataclasses import dataclass
-from functools import lru_cache
-
-from src.monapp.application.card_repository import CardRepository
-from src.monapp.application.create_card import CreateCard
-from src.monapp.application.get_card import GetCard
-from src.monapp.application.list_catalog import ListCatalog
-from src.monapp.application.update_card import UpdateCard
-from src.monapp.infrastructure.in_memory_card_repository import (
-    InMemoryCardRepository,
-)
-
-
-@dataclass(frozen=True)
-class Container:
-
-    list_catalog: ListCatalog
-    get_card: GetCard
-    create_card: CreateCard
-    update_card: UpdateCard
-
-
-def build_container(repository: CardRepository) -> Container:
-    return Container(
-        list_catalog=ListCatalog(repository),
-        get_card=GetCard(repository),
-        create_card=CreateCard(repository),
-        update_card=UpdateCard(repository),
-    )
-
-
-@lru_cache
-def get_container() -> Container:
-
-    return build_container(InMemoryCardRepository())

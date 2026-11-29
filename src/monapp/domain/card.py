@@ -42,7 +42,7 @@ class Card:
     name: str
     description: str
     category: Category
-    subject: Subject | None
+    subject: str | None
     rarity: Rarity
     stats: Stats
 
