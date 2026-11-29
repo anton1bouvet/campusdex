@@ -11,11 +11,16 @@ Lancer en local :
 from fastapi import FastAPI
 
 from src.monapp.domain.greeting import greet
+from src.monapp.interfaces.http.cards import router as cards_router
+from src.monapp.interfaces.http.errors import register_error_handlers
 
 app = FastAPI(
-    title="Gabarit projet - RA-05-08",
+    title="CampusDex",
     version="0.1.0",
 )
+
+app.include_router(cards_router)
+register_error_handlers(app)
 
 
 @app.get("/health", status_code=200, summary="Verifie que l'application repond")
