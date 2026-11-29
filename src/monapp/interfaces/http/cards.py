@@ -12,9 +12,7 @@ ContainerDep = Annotated[Container, Depends(get_container)]
 
 
 @router.get("", response_model=list[CardResponse], summary="Consulter le catalogue")
-def list_cards(
-    container: ContainerDep, category: Category | None = None
-) -> list[CardResponse]:
+def list_cards(container: ContainerDep, category: Category | None = None) -> list[CardResponse]:
 
     cards = container.list_catalog.execute(category)
     return [CardResponse.from_card(card) for card in cards]
@@ -27,5 +25,5 @@ def list_cards(
     summary="Consulter une fiche",
 )
 def get_card(number: int, container: ContainerDep) -> CardResponse:
-    
+
     return CardResponse.from_card(container.get_card.execute(number))

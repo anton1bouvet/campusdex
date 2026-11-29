@@ -5,6 +5,7 @@ from src.monapp.domain.card import Card, Category, Rarity, Subject
 
 class CardResponse(BaseModel):
     """JSON model for a card"""
+
     number: int
     name: str
     description: str
@@ -29,6 +30,5 @@ class CardResponse(BaseModel):
 
 
 class ErrorResponse(BaseModel):
-
 
     detail: str

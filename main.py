@@ -14,7 +14,6 @@ from src.monapp.domain.greeting import greet
 from src.monapp.interfaces.http.cards import router as cards_router
 from src.monapp.interfaces.http.errors import register_error_handlers
 
-
 app = FastAPI(
     title="CampusDex",
     version="0.1.0",

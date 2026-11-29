@@ -34,7 +34,6 @@ from src.monapp.infrastructure.in_memory_card_repository import (
 @dataclass(frozen=True)
 class Container:
 
-
     list_catalog: ListCatalog
     get_card: GetCard
     create_card: CreateCard
@@ -52,5 +51,5 @@ def build_container(repository: CardRepository) -> Container:
 
 @lru_cache
 def get_container() -> Container:
-    
+
     return build_container(InMemoryCardRepository())
