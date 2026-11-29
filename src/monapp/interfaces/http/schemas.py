@@ -1,7 +1,8 @@
 from pydantic import BaseModel
 
-from src.monapp.domain.card import Card, Category, Rarity, Subject
 from src.monapp.application.card_data import CardData
+from src.monapp.domain.card import Card, Category, Rarity, Subject
+
 
 class CardRequest(BaseModel):
 
@@ -28,9 +29,7 @@ class CardRequest(BaseModel):
 
 class CreateCardRequest(CardRequest):
 
-
     number: int
-
 
 
 class CardResponse(BaseModel):

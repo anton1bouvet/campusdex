@@ -4,14 +4,12 @@ from fastapi import APIRouter, Depends
 
 from src.monapp.config import Container, get_container
 from src.monapp.domain.card import Category
-from src.monapp.interfaces.http.schemas import CardResponse, ErrorResponse
 from src.monapp.interfaces.http.schemas import (
     CardRequest,
     CardResponse,
     CreateCardRequest,
     ErrorResponse,
 )
-
 
 router = APIRouter(prefix="/cards", tags=["cards"])
 
@@ -34,6 +32,7 @@ def list_cards(container: ContainerDep, category: Category | None = None) -> lis
 def get_card(number: int, container: ContainerDep) -> CardResponse:
 
     return CardResponse.from_card(container.get_card.execute(number))
+
 
 @router.post(
     "",
@@ -60,10 +59,7 @@ def create_card(body: CreateCardRequest, container: ContainerDep) -> CardRespons
     },
     summary="Modifier une carte",
 )
-
-def update_card(
-    number: int, body: CardRequest, container: ContainerDep
-) -> CardResponse:
+def update_card(number: int, body: CardRequest, container: ContainerDep) -> CardResponse:
 
     card = container.update_card.execute(body.to_card_data(number))
     return CardResponse.from_card(card)
