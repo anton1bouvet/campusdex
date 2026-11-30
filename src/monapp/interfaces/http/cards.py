@@ -4,7 +4,12 @@ from fastapi import APIRouter, Depends
 
 from src.monapp.config import Container, get_container
 from src.monapp.domain.card import Category
-from src.monapp.interfaces.http.schemas import CardResponse, ErrorResponse
+from src.monapp.interfaces.http.schemas import (
+    CardRequest,
+    CardResponse,
+    CreateCardRequest,
+    ErrorResponse,
+)
 
 router = APIRouter(prefix="/cards", tags=["cards"])
 
@@ -27,3 +32,34 @@ def list_cards(container: ContainerDep, category: Category | None = None) -> lis
 def get_card(number: int, container: ContainerDep) -> CardResponse:
 
     return CardResponse.from_card(container.get_card.execute(number))
+
+
+@router.post(
+    "",
+    response_model=CardResponse,
+    status_code=201,
+    responses={
+        409: {"model": ErrorResponse, "description": "Numéro déjà utilisé"},
+        422: {"model": ErrorResponse, "description": "Données invalides"},
+    },
+    summary="Créer une carte",
+)
+def create_card(body: CreateCardRequest, container: ContainerDep) -> CardResponse:
+    """add card to catalog"""
+    card = container.create_card.execute(body.to_card_data(body.number))
+    return CardResponse.from_card(card)
+
+
+@router.put(
+    "/{number}",
+    response_model=CardResponse,
+    responses={
+        404: {"model": ErrorResponse, "description": "Carte introuvable"},
+        422: {"model": ErrorResponse, "description": "Données invalides"},
+    },
+    summary="Modifier une carte",
+)
+def update_card(number: int, body: CardRequest, container: ContainerDep) -> CardResponse:
+
+    card = container.update_card.execute(body.to_card_data(number))
+    return CardResponse.from_card(card)

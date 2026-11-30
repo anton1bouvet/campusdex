@@ -1,6 +1,35 @@
 from pydantic import BaseModel
 
+from src.monapp.application.card_data import CardData
 from src.monapp.domain.card import Card, Category, Rarity, Subject
+
+
+class CardRequest(BaseModel):
+
+    name: str
+    description: str
+    category: Category
+    subject: Subject | None = None
+    rarity: Rarity
+    hp: int
+    attack: int
+
+    def to_card_data(self, number: int) -> CardData:
+        return CardData(
+            number=number,
+            name=self.name,
+            description=self.description,
+            category=self.category,
+            subject=self.subject,
+            rarity=self.rarity,
+            hp=self.hp,
+            attack=self.attack,
+        )
+
+
+class CreateCardRequest(CardRequest):
+
+    number: int
 
 
 class CardResponse(BaseModel):

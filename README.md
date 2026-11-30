@@ -86,6 +86,8 @@ L'API REST expose le catalogue en lecture seule. La documentation interactive (O
 |---|---|---|---|
 | GET | `/cards` | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
 | GET | `/cards/{number}` | Renvoie la fiche d'une carte. | 200, 404 si le numéro n'existe pas |
+| POST | `/cards` | Crée une carte. Le numéro est fourni dans le corps. | 201, 409 si le numéro existe, 422 si les données sont invalides |
+| PUT | `/cards/{number}` | Remplace les informations d'une carte. | 200, 404 si inconnue, 422 si les données sont invalides |
 
 Exemple de réponse de `GET /cards/7` :
 
@@ -104,7 +106,7 @@ Exemple de réponse de `GET /cards/7` :
 
 Les erreurs sont renvoyées au format `{"detail": "message"}`.
 
-Pour le moment, le catalogue est stocké en mémoire : il est vide au démarrage et perdu à l'arrêt. La création et la modification de cartes (réservées à l'administrateur) seront ajoutées ensuite.
+Pour le moment, le catalogue est stocké en mémoire : il est vide au démarrage et perdu à l'arrêt. Ces routes d'écriture ne sont pas encore protégées : la restriction à l'administrateur sera ajoutée avec l'authentification.
 
 ## Précautions sur le contenu
 
