@@ -2,6 +2,8 @@ from src.monapp.domain.card import Card
 from src.monapp.domain.card_instance import CardInstance
 
 """Collection's regles metiers"""
+
+
 def find_duplicates(instances: list[CardInstance]) -> list[CardInstance]:
     seen: set[int] = set()
     duplicates: list[CardInstance] = []

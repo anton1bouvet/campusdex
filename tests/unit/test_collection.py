@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -18,7 +18,7 @@ def make_instance():
             "id": "i1",
             "card_number": 1,
             "owner_id": "thomas",
-            "obtained_at": datetime(2026, 1, 1, tzinfo=timezone.utc),
+            "obtained_at": datetime(2026, 1, 1, tzinfo=UTC),
         }
         return CardInstance(**{**data, **overrides})
 
@@ -26,9 +26,9 @@ def make_instance():
 
 
 def test_find_duplicates_keeps_the_oldest_instance_as_original(make_instance):
-    old = make_instance(id="a", obtained_at=datetime(2026, 1, 1, tzinfo=timezone.utc))
-    middle = make_instance(id="b", obtained_at=datetime(2026, 2, 1, tzinfo=timezone.utc))
-    recent = make_instance(id="c", obtained_at=datetime(2026, 3, 1, tzinfo=timezone.utc))
+    old = make_instance(id="a", obtained_at=datetime(2026, 1, 1, tzinfo=UTC))
+    middle = make_instance(id="b", obtained_at=datetime(2026, 2, 1, tzinfo=UTC))
+    recent = make_instance(id="c", obtained_at=datetime(2026, 3, 1, tzinfo=UTC))
     duplicates = find_duplicates([recent, old, middle])
     assert [i.id for i in duplicates] == ["b", "c"]
 
