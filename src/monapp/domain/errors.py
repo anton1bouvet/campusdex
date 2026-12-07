@@ -1,10 +1,14 @@
-class InvalidCardError(ValueError):
-    """Une règle métier sur la carte est violée."""
+class InvalidUserError(ValueError):
+    """Une règle métier sur l'utilisateur est violée."""
 
 
-class CardNotFoundError(Exception):
-    """Aucune carte du catalogue ne porte ce numéro."""
+class UserAlreadyExistsError(Exception):
+    """Ce nom d'utilisateur est déjà pris."""
 
 
-class CardAlreadyExistsError(Exception):
-    """La carte existe déja dans le catalogue."""
+class InvalidCredentialsError(Exception):
+    """Le nom d'utilisateur ou le mot de passe est incorrect."""
+
+
+class InvalidTokenError(Exception):
+    """Le jeton d'accès est absent, invalide ou expiré."""
