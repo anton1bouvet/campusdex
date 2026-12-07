@@ -9,13 +9,13 @@ Ce glossaire décrit le vocabulaire du périmètre actuel : le catalogue et les 
 | Collectionneur | Utilisateur qui possède une collection et consulte ses cartes, ses doublons, ses cartes manquantes et sa progression. | `Collector` |
 | Administrateur | Personne qui crée et modifie les cartes du catalogue. | `Admin` |
 | Carte du catalogue | Définition commune d’une carte, comprenant son numéro, son nom, sa description, sa catégorie, sa matière, sa rareté et ses statistiques. | `Card` |
-| Exemplaire de carte | Occurrence individuelle d’une carte du catalogue, possédée par un collectionneur et associée à un identifiant et à une date d’obtention. | `CardInstance` |
+| Exemplaire de carte | Occurrence individuelle d'une carte du catalogue, avec un identifiant, un propriétaire et une date d'obtention. Il référence sa carte par son numéro.| `CardInstance` |
 | Collection | Ensemble des exemplaires possédés par un collectionneur. | `Collection` |
 
 ## Notions et attributs
 
 | Terme | Définition | Code |
-|---|---|---|
+|---|--|---|
 | Catalogue | Ensemble des cartes existantes dans l’application, indépendamment des exemplaires possédés par les collectionneurs. | `catalog` |
 | Numéro | Identifiant entier d’une carte dans le catalogue, supérieur ou égal à 1 et unique. | `number` |
 | Catégorie | Type d’élément représenté par une carte : enseignant, lieu ou objet. | `Category` (`TEACHER`, `PLACE`, `OBJECT`) |
@@ -24,9 +24,9 @@ Ce glossaire décrit le vocabulaire du périmètre actuel : le catalogue et les 
 | Points de vie (PV) | Statistique de résistance d’une carte. Valeur entière strictement positive. | `hp` |
 | Attaque | Statistique de puissance d’une carte. Valeur entière positive ou nulle. | `attack` |
 | Rareté | Classification d’une carte : commune, rare, épique ou légendaire. Elle n’intervient pas dans un mécanisme d’obtention dans le périmètre actuel. | `Rarity` (`COMMON`, `RARE`, `EPIC`, `LEGENDARY`) |
-| Doublon | Exemplaire supplémentaire d’une carte dont le collectionneur possède déjà un exemplaire. | `duplicate` |
+| Doublon | Exemplaire supplémentaire d'une carte dont le collectionneur possède déjà un exemplaire. Parmi les exemplaires d'une même carte, le plus ancien est l'original, les autres sont des doublons. | `duplicate` |
 | Carte manquante | Carte du catalogue dont le collectionneur ne possède aucun exemplaire. | `missing_cards` |
-| Progression | Proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue. Les doublons ne sont pas comptabilisés. | `progress` |
+| Progression | Proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue, comprise entre 0 et 1. Les doublons ne sont pas comptabilisés. Elle vaut 0 si le catalogue est vide. | `progress` |
 
 ## Règles de validité d’une carte
 
