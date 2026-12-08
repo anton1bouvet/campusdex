@@ -8,7 +8,7 @@ from src.monapp.application.get_progress import GetProgress
 
 @pytest.fixture
 def owned_twice(grant_card, repository, make_card, collector):
-   
+
     for number in (1, 2, 3, 4):
         repository.add(make_card(number=number))
     for number in (1, 1, 2):

@@ -8,10 +8,11 @@ Lancer en local :
     uvicorn main:app --reload --env-file .env
 """
 
+
+
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-import app
 from fastapi import FastAPI
 
 from src.monapp.config import get_container
@@ -21,33 +22,35 @@ from src.monapp.interfaces.http.cards import router as cards_router
 from src.monapp.interfaces.http.collection import router as collection_router
 from src.monapp.interfaces.http.errors import register_error_handlers
 
-app.include_router(collection_router)
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    get_container()  # échoue ici, au démarrage, si la configuration est incomplète
+    get_container()
     yield
 
 
-app = FastAPI(title="CampusDex", version="0.1.0", lifespan=lifespan)
+
+app = FastAPI(
+    title="CampusDex",
+    version="0.1.0",
+    lifespan=lifespan
+)
+
 
 app.include_router(auth_router)
 app.include_router(cards_router)
+app.include_router(collection_router)
+
+
 register_error_handlers(app)
 
 
-@app.get("/health", status_code=200, summary="Verifie que l'application repond")
+@app.get("/health", status_code=200, summary="Vérifie que l'application répond")
 def health() -> dict[str, str]:
-    """Sonde de vie. A garder : la CI et les correcteurs s'en servent."""
+    """Sonde de vie."""
     return {"status": "ok"}
 
 
 @app.get("/hello/{name}", status_code=200, summary="Hello world")
 def hello(name: str) -> dict[str, str]:
-    """Exemple minimal : la couche HTTP appelle le domaine, et rien d'autre.
-
-    A SUPPRIMER une fois votre premier vrai cas d'usage en place.
-    Pas avant : c'est ce qui garde le pipeline vert en attendant.
-    """
     return {"message": greet(name)}
