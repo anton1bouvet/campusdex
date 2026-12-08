@@ -48,3 +48,4 @@ Ce glossaire décrit le vocabulaire du périmètre actuel : le catalogue et les 
 | Suivre sa progression | Consulter la proportion de cartes distinctes possédées. |
 | Créer une carte | Ajouter une nouvelle carte au catalogue, en tant qu’administrateur. |
 | Modifier une carte | Mettre à jour les informations d’une carte du catalogue, en tant qu’administrateur. |
+| Attribuer une carte | Ajouter un exemplaire à la collection d'un collectionneur, en tant qu'administrateur. Action transitoire, remplacée par l'ouverture des boosters. |
