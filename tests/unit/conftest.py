@@ -155,11 +155,15 @@ def admin_headers(register, token_service) -> dict[str, str]:
 
 
 @pytest.fixture
-def adapters(repository, user_repository, hasher, token_service, ids) -> Adapters:
+def adapters(
+    repository, user_repository, collection_repository, hasher, token_service, ids, clock
+) -> Adapters:
     return Adapters(
         cards=repository,
         users=user_repository,
+        collections=collection_repository,
         hasher=hasher,
         tokens=token_service,
         ids=ids,
+        clock=clock,
     )
