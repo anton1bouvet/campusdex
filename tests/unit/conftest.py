@@ -27,8 +27,6 @@ from src.monapp.infrastructure.jwt_token_service import JwtTokenService
 TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
 
-
-
 @pytest.fixture
 def make_instance():
     """Fabrique d'exemplaires valides ; on ne surcharge que le champ testé."""
