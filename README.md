@@ -159,8 +159,9 @@ Les cartes représentant des enseignants doivent rester bienveillantes.
 git clone <votre-depot> && cd <votre-depot>
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                      # doit etre vert
-uvicorn main:app --reload   # http://127.0.0.1:8000/docs
+pytest                                                # doit etre vert
+cp .env.example .env                                  # puis renseigner JWT_SECRET dans .env
+uvicorn main:app --reload --env-file .env             # http://127.0.0.1:8000/docs
 ```
 
 ### Variante avec uv
