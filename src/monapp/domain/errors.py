@@ -24,3 +24,11 @@ class InvalidCredentialsError(Exception):
 
 class InvalidTokenError(Exception):
     """Le jeton d'accès est absent, invalide ou expiré."""
+
+
+class PermissionDeniedError(Exception):
+    """L'utilisateur est identifié mais n'a pas les droits nécessaires."""
+
+
+class UserNotFoundError(Exception):
+    """Aucun utilisateur ne porte cet identifiant."""
