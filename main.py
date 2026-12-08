@@ -11,13 +11,17 @@ Lancer en local :
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import app
 from fastapi import FastAPI
 
 from src.monapp.config import get_container
 from src.monapp.domain.greeting import greet
 from src.monapp.interfaces.http.auth import router as auth_router
 from src.monapp.interfaces.http.cards import router as cards_router
+from src.monapp.interfaces.http.collection import router as collection_router
 from src.monapp.interfaces.http.errors import register_error_handlers
+
+app.include_router(collection_router)
 
 
 @asynccontextmanager
