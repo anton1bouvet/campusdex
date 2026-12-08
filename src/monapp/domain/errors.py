@@ -1,3 +1,15 @@
+class InvalidCardError(ValueError):
+    """Une règle métier sur la carte est violée."""
+
+
+class CardNotFoundError(Exception):
+    """Aucune carte du catalogue ne porte ce numéro."""
+
+
+class CardAlreadyExistsError(Exception):
+    """La carte existe déjà dans le catalogue."""
+
+
 class InvalidUserError(ValueError):
     """Une règle métier sur l'utilisateur est violée."""
 
