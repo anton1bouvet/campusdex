@@ -21,6 +21,41 @@ from src.monapp.infrastructure.jwt_token_service import JwtTokenService
 TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
 
+from src.monapp.application.grant_card import GrantCard
+from src.monapp.application.instance_maker import InstanceMaker
+from src.monapp.domain.card_instance import CardInstance
+from src.monapp.infrastructure.in_memory_collection_repository import (
+    InMemoryCollectionRepository,
+)
+
+
+@pytest.fixture
+def make_instance():
+    """Fabrique d'exemplaires valides ; on ne surcharge que le champ testé."""
+
+    def _make_instance(**overrides) -> CardInstance:
+        data = {
+            "id": "i1",
+            "card_number": 1,
+            "owner_id": "thomas",
+            "obtained_at": datetime(2026, 1, 1, tzinfo=UTC),
+        }
+        return CardInstance(**{**data, **overrides})
+
+    return _make_instance
+
+
+@pytest.fixture
+def collection_repository() -> InMemoryCollectionRepository:
+    return InMemoryCollectionRepository()
+
+
+@pytest.fixture
+def grant_card(repository, user_repository, collection_repository, ids, clock):
+    maker = InstanceMaker(ids, clock)
+    return GrantCard(repository, user_repository, collection_repository, maker)
+
+
 @pytest.fixture
 def api_client(client, adapters):
 
