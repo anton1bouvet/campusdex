@@ -80,14 +80,28 @@ Dans cette évolution, la rareté influencera les probabilités d’obtention : 
 
 ## API
 
-L'API REST expose le catalogue en lecture seule. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
+L'API REST expose le catalogue, les comptes et les collections. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
 
-| Méthode | Route | Description | Codes de retour |
-|---|---|---|---|
-| GET | `/cards` | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
-| GET | `/cards/{number}` | Renvoie la fiche d'une carte. | 200, 404 si le numéro n'existe pas |
-| POST | `/cards` | Crée une carte. Le numéro est fourni dans le corps. | 201, 409 si le numéro existe, 422 si les données sont invalides |
-| PUT | `/cards/{number}` | Remplace les informations d'une carte. | 200, 404 si inconnue, 422 si les données sont invalides |
+### Authentification
+
+Les routes protégées exigent un jeton d'accès, obtenu à la connexion et envoyé dans l'en-tête `Authorization: Bearer <jeton>`. Le jeton est valable une heure par défaut.
+
+- **401** : jeton absent, invalide ou expiré.
+- **403** : jeton valide, mais l'utilisateur n'a pas les droits nécessaires (par exemple un collectionneur qui tente de créer une carte).
+
+Un compte créé par `/auth/register` est toujours un collectionneur. Le compte administrateur est créé au démarrage à partir de la configuration (voir la section Configuration).
+
+### Routes
+
+| Méthode | Route | Accès | Description | Codes de retour |
+|---|---|---|---|---|
+| GET | `/cards` | Public | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
+| GET | `/cards/{number}` | Public | Renvoie la fiche d'une carte. | 200, 404 si le numéro n'existe pas |
+| POST | `/cards` | **Administrateur** | Crée une carte. Le numéro est fourni dans le corps. | 201, 401, 403, 409 si le numéro existe, 422 si les données sont invalides |
+| PUT | `/cards/{number}` | **Administrateur** | Remplace les informations d'une carte. | 200, 401, 403, 404 si la carte est inconnue, 422 si les données sont invalides |
+| POST | `/auth/register` | Public | Crée un compte collectionneur. | 201, 409 si le nom est pris, 422 si les données sont invalides |
+| POST | `/auth/login` | Public | Renvoie un jeton d'accès. | 200, 401 si les identifiants sont invalides |
+| GET | `/me` | Connecté | Renvoie le compte connecté. | 200, 401 |
 
 Exemple de réponse de `GET /cards/7` :
 
@@ -104,9 +118,29 @@ Exemple de réponse de `GET /cards/7` :
 }
 ```
 
-Les erreurs sont renvoyées au format `{"detail": "message"}`.
+Les erreurs métier sont renvoyées au format `{"detail": "message"}`.
 
-Pour le moment, le catalogue est stocké en mémoire : il est vide au démarrage et perdu à l'arrêt. Ces routes d'écriture ne sont pas encore protégées : la restriction à l'administrateur sera ajoutée avec l'authentification.
+Pour le moment, le catalogue et les comptes sont stockés en mémoire : ils sont vides au démarrage et perdus à l'arrêt.
+
+## Configuration
+
+L'application lit sa configuration dans l'environnement (voir `.env.example`). Le fichier `.env` contient des secrets : il n'est jamais versionné.
+
+| Variable | Rôle | Obligatoire |
+|---|---|---|
+| `JWT_SECRET` | Clé de signature des jetons, 32 caractères minimum | Oui |
+| `JWT_LIFETIME_MINUTES` | Durée de vie d'un jeton en minutes, 60 par défaut | Non |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Compte administrateur créé au démarrage | Non, mais les deux vont ensemble |
+
+L'application refuse de démarrer si `JWT_SECRET` est absent ou trop court.
+
+Pour générer un secret :
+
+```bash
+uv run python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Lancer l'API : `uv run uvicorn main:app --reload --env-file .env`.
 
 ## Précautions sur le contenu
 
