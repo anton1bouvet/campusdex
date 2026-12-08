@@ -6,12 +6,18 @@ import pytest
 
 from main import app
 from src.monapp.application.card_data import CardData
+from src.monapp.application.grant_card import GrantCard
+from src.monapp.application.instance_maker import InstanceMaker
 from src.monapp.application.register import Register
 from src.monapp.config import Adapters, build_container, get_container
 from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
+from src.monapp.domain.card_instance import CardInstance
 from src.monapp.domain.user import Role, User
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
+)
+from src.monapp.infrastructure.in_memory_collection_repository import (
+    InMemoryCollectionRepository,
 )
 from src.monapp.infrastructure.in_memory_user_repository import (
     InMemoryUserRepository,
@@ -21,12 +27,6 @@ from src.monapp.infrastructure.jwt_token_service import JwtTokenService
 TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
 
-from src.monapp.application.grant_card import GrantCard
-from src.monapp.application.instance_maker import InstanceMaker
-from src.monapp.domain.card_instance import CardInstance
-from src.monapp.infrastructure.in_memory_collection_repository import (
-    InMemoryCollectionRepository,
-)
 
 
 @pytest.fixture

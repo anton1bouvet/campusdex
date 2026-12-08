@@ -1,4 +1,3 @@
-
 from src.monapp.application.card_repository import CardRepository
 from src.monapp.application.collection_repository import CollectionRepository
 from src.monapp.application.instance_maker import InstanceMaker
@@ -8,7 +7,6 @@ from src.monapp.domain.errors import UserNotFoundError
 
 
 class GrantCard:
-
 
     def __init__(
         self,

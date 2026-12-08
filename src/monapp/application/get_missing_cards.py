@@ -7,9 +7,7 @@ from src.monapp.domain.collection import find_missing
 class GetMissingCards:
     """Consulte les cartes du catalogue dont aucun exemplaire n'est possédé."""
 
-    def __init__(
-        self, cards: CardRepository, collections: CollectionRepository
-    ) -> None:
+    def __init__(self, cards: CardRepository, collections: CollectionRepository) -> None:
         self._cards = cards
         self._collections = collections
 

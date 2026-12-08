@@ -1,10 +1,8 @@
-
 from src.monapp.application.collection_repository import CollectionRepository
 from src.monapp.domain.card_instance import CardInstance
 
 
 class GetCollection:
-
 
     def __init__(self, collections: CollectionRepository) -> None:
         self._collections = collections

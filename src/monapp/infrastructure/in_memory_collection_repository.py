@@ -1,4 +1,3 @@
-
 """Fausses collections stockées en mémoire."""
 
 from src.monapp.domain.card_instance import CardInstance

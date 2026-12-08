@@ -1,11 +1,9 @@
-
 from src.monapp.application.clock import Clock
 from src.monapp.application.id_generator import IdGenerator
 from src.monapp.domain.card_instance import CardInstance
 
 
 class InstanceMaker:
-
 
     def __init__(self, ids: IdGenerator, clock: Clock) -> None:
         self._ids = ids

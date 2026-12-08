@@ -29,9 +29,7 @@ def test_get_duplicates_returns_the_extra_instances(owned_twice, collection_repo
     assert [d.card_number for d in duplicates] == [1]
 
 
-def test_get_missing_cards_returns_unowned_cards(
-    owned_twice, repository, collection_repository
-):
+def test_get_missing_cards_returns_unowned_cards(owned_twice, repository, collection_repository):
     missing = GetMissingCards(repository, collection_repository).execute(owned_twice.id)
     assert [card.number for card in missing] == [3, 4]
 
@@ -41,7 +39,5 @@ def test_get_progress_ignores_duplicates(owned_twice, repository, collection_rep
     assert progress == 0.5
 
 
-def test_get_progress_is_zero_for_a_new_collector(
-    collector, repository, collection_repository
-):
+def test_get_progress_is_zero_for_a_new_collector(collector, repository, collection_repository):
     assert GetProgress(repository, collection_repository).execute(collector.id) == 0.0

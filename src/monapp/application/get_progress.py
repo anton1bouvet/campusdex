@@ -5,10 +5,7 @@ from src.monapp.domain.collection import compute_progress
 
 class GetProgress:
 
-
-    def __init__(
-        self, cards: CardRepository, collections: CollectionRepository
-    ) -> None:
+    def __init__(self, cards: CardRepository, collections: CollectionRepository) -> None:
         self._cards = cards
         self._collections = collections
 
