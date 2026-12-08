@@ -93,15 +93,20 @@ Un compte créé par `/auth/register` est toujours un collectionneur. Le compte 
 
 ### Routes
 
-| Méthode | Route | Accès | Description | Codes de retour |
-|---|---|---|---|---|
-| GET | `/cards` | Public | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
-| GET | `/cards/{number}` | Public | Renvoie la fiche d'une carte. | 200, 404 si le numéro n'existe pas |
-| POST | `/cards` | **Administrateur** | Crée une carte. Le numéro est fourni dans le corps. | 201, 401, 403, 409 si le numéro existe, 422 si les données sont invalides |
-| PUT | `/cards/{number}` | **Administrateur** | Remplace les informations d'une carte. | 200, 401, 403, 404 si la carte est inconnue, 422 si les données sont invalides |
-| POST | `/auth/register` | Public | Crée un compte collectionneur. | 201, 409 si le nom est pris, 422 si les données sont invalides |
-| POST | `/auth/login` | Public | Renvoie un jeton d'accès. | 200, 401 si les identifiants sont invalides |
-| GET | `/me` | Connecté | Renvoie le compte connecté. | 200, 401 |
+| Méthode | Route                        | Accès | Description                                                                                       | Codes de retour |
+|---|------------------------------|---|---------------------------------------------------------------------------------------------------|---|
+| GET | `/cards`                     | Public | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
+| GET | `/cards/{number}`            | Public | Renvoie la fiche d'une carte.                                                                     | 200, 404 si le numéro n'existe pas |
+| POST | `/cards`                     | **Administrateur** | Crée une carte. Le numéro est fourni dans le corps.                                               | 201, 401, 403, 409 si le numéro existe, 422 si les données sont invalides |
+| PUT | `/cards/{number}`            | **Administrateur** | Remplace les informations d'une carte.                                                            | 200, 401, 403, 404 si la carte est inconnue, 422 si les données sont invalides |
+| POST | `/auth/register`             | Public | Crée un compte collectionneur.                                                                    | 201, 409 si le nom est pris, 422 si les données sont invalides |
+| POST | `/auth/login`                | Public | Renvoie un jeton d'accès.                                                                         | 200, 401 si les identifiants sont invalides |
+| GET | `/me`                        | Connecté | Renvoie le compte connecté.                                                                       | 200, 401 |
+|GET	| `/me/collection`             |Connecté| 	Mes exemplaires	                                                                                 |200, 401|
+|GET	| `/me/collection/duplicates`	 |Connecté	|Mes doublons|	200, 401|
+|GET	|`/me/collection/missing`	|Connecté	|Mes cartes manquantes|	200, 401|
+|GET	|`/me/progress`|	Connecté	|Ma progression, entre 0 et 1	|200, 401|
+|POST	|`/admin/users/{user_id}/cards`|	Administrateur	|Attribue une carte à un utilisateur (transitoire, avant les boosters)	|201, 401, 403, 404|
 
 Exemple de réponse de `GET /cards/7` :
 
@@ -171,9 +176,10 @@ pas besoin de créer ni d'activer le venv à la main :
 
 ```bash
 git clone <votre-depot> && cd <votre-depot>
-uv sync --extra dev                    # cree .venv et installe tout, dev compris
-uv run pytest                          # doit etre vert
-uv run uvicorn main:app --reload       # http://127.0.0.1:8000/docs
+uv sync --extra dev                                   # cree .venv et installe tout, dev compris
+uv run pytest                                         # doit etre vert
+cp .env.example .env                                  # puis renseigner JWT_SECRET dans .env
+uv run uvicorn main:app --reload --env-file .env      # http://127.0.0.1:8000/docs
 ```
 
 `uv run` exécute la commande dans le `.venv` du projet, sans `source`.

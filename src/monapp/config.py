@@ -26,9 +26,17 @@ from functools import lru_cache
 
 from src.monapp.application.authenticate import Authenticate
 from src.monapp.application.card_repository import CardRepository
+from src.monapp.application.clock import Clock
+from src.monapp.application.collection_repository import CollectionRepository
 from src.monapp.application.create_card import CreateCard
 from src.monapp.application.get_card import GetCard
+from src.monapp.application.get_collection import GetCollection
+from src.monapp.application.get_duplicates import GetDuplicates
+from src.monapp.application.get_missing_cards import GetMissingCards
+from src.monapp.application.get_progress import GetProgress
+from src.monapp.application.grant_card import GrantCard
 from src.monapp.application.id_generator import IdGenerator
+from src.monapp.application.instance_maker import InstanceMaker
 from src.monapp.application.list_catalog import ListCatalog
 from src.monapp.application.login import Login
 from src.monapp.application.password_hasher import PasswordHasher
@@ -39,6 +47,9 @@ from src.monapp.application.user_repository import UserRepository
 from src.monapp.domain.user import Role
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
+)
+from src.monapp.infrastructure.in_memory_collection_repository import (
+    InMemoryCollectionRepository,
 )
 from src.monapp.infrastructure.in_memory_user_repository import InMemoryUserRepository
 from src.monapp.infrastructure.jwt_token_service import JwtTokenService
@@ -92,9 +103,11 @@ class Adapters:
 
     cards: CardRepository
     users: UserRepository
+    collections: CollectionRepository
     hasher: PasswordHasher
     tokens: TokenService
     ids: IdGenerator
+    clock: Clock
 
 
 @dataclass(frozen=True)
@@ -108,10 +121,16 @@ class Container:
     register: Register
     login: Login
     authenticate: Authenticate
+    get_collection: GetCollection
+    get_duplicates: GetDuplicates
+    get_missing_cards: GetMissingCards
+    get_progress: GetProgress
+    grant_card: GrantCard
 
 
 def build_container(adapters: Adapters) -> Container:
     a = adapters
+    maker = InstanceMaker(a.ids, a.clock)
     return Container(
         list_catalog=ListCatalog(a.cards),
         get_card=GetCard(a.cards),
@@ -120,6 +139,11 @@ def build_container(adapters: Adapters) -> Container:
         register=Register(a.users, a.hasher, a.ids),
         login=Login(a.users, a.hasher, a.tokens),
         authenticate=Authenticate(a.users, a.tokens),
+        get_collection=GetCollection(a.collections),
+        get_duplicates=GetDuplicates(a.collections),
+        get_missing_cards=GetMissingCards(a.cards, a.collections),
+        get_progress=GetProgress(a.cards, a.collections),
+        grant_card=GrantCard(a.cards, a.users, a.collections, maker),
     )
 
 
@@ -133,12 +157,15 @@ def create_initial_admin(register: Register, settings: Settings) -> None:
 def get_container() -> Container:
     """Un seul conteneur pour toute l'application : c'est ici qu'on choisit les adapters."""
     settings = load_settings(os.environ)
+    clock = SystemClock()
     adapters = Adapters(
         cards=InMemoryCardRepository(),
         users=InMemoryUserRepository(),
+        collections=InMemoryCollectionRepository(),
         hasher=ScryptPasswordHasher(),
-        tokens=JwtTokenService(settings.jwt_secret, SystemClock(), settings.token_lifetime),
+        tokens=JwtTokenService(settings.jwt_secret, clock, settings.token_lifetime),
         ids=UuidGenerator(),
+        clock=clock,
     )
     container = build_container(adapters)
     create_initial_admin(container.register, settings)
