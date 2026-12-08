@@ -7,8 +7,9 @@ import pytest
 from main import app
 from src.monapp.application.card_data import CardData
 from src.monapp.application.register import Register
-from src.monapp.config import build_container, get_container
+from src.monapp.config import Adapters, build_container, get_container
 from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
+from src.monapp.domain.user import Role, User
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
 )
@@ -21,9 +22,9 @@ TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
 
 @pytest.fixture
-def api_client(client, repository):
+def api_client(client, adapters):
 
-    container = build_container(repository)
+    container = build_container(adapters)
     app.dependency_overrides[get_container] = lambda: container
     yield client
     app.dependency_overrides.clear()
@@ -73,7 +74,6 @@ def make_card_data():
 
 
 class FixedClock:
-    """Horloge réglable pour maîtriser les dates dans les tests."""
 
     def __init__(self, current: datetime) -> None:
         self._current = current
@@ -86,7 +86,6 @@ class FixedClock:
 
 
 class SequentialIds:
-    """Générateur d'identifiants prévisibles : id-1, id-2, ..."""
 
     def __init__(self) -> None:
         self._count = 0
@@ -97,7 +96,6 @@ class SequentialIds:
 
 
 class FakePasswordHasher:
-    """Faux hachage instantané, réservé aux tests de cas d'usage."""
 
     def hash_password(self, password: str) -> str:
         return f"hashed:{password}"
@@ -134,3 +132,34 @@ def token_service(clock) -> JwtTokenService:
 @pytest.fixture
 def register(user_repository, hasher, ids) -> Register:
     return Register(user_repository, hasher, ids)
+
+
+def _bearer(token: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def collector(register) -> User:
+    return register.execute("thomas", "motdepasse1")
+
+
+@pytest.fixture
+def collector_headers(collector, token_service) -> dict[str, str]:
+    return _bearer(token_service.issue(collector.id))
+
+
+@pytest.fixture
+def admin_headers(register, token_service) -> dict[str, str]:
+    admin = register.execute("chef", "motdepasse1", Role.ADMIN)
+    return _bearer(token_service.issue(admin.id))
+
+
+@pytest.fixture
+def adapters(repository, user_repository, hasher, token_service, ids) -> Adapters:
+    return Adapters(
+        cards=repository,
+        users=user_repository,
+        hasher=hasher,
+        tokens=token_service,
+        ids=ids,
+    )
