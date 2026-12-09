@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "number": 1,
+      "name": "Jaloux",
+      "description": "Prof de maths collectionneur de t-shirts de qualité. Si vous pensez avoir compris l'exercice, essayez le suivant.",
+      "category": "teacher",
+      "subject": "maths",
+      "rarity": "legendary",
+      "stats": {
+        "hp": 125,
+        "attack": 50
+      },
+      "effect": null
+    },
+    {
+      "number": 2,
+      "name": "Leroux",
+      "description": "Couteau suisse de l'IUT : web, maths, sciences… que ne fait-il pas ?",
+      "category": "teacher",
+      "subject": "maths",
+      "rarity": "common",
+      "stats": {
+        "hp": 80,
+        "attack": 20
+      },
+      "effect": null
+    },
+    {
+      "number": 3,
+      "name": "Goncalves",
+      "description": "Ça va vite, très vite, il faut être accroché, mais une fois que c'est compris, c'est bien compris (si c'est compris).",
+      "category": "teacher",
+      "subject": "web",
+      "rarity": "epic",
+      "stats": {
+        "hp": 100,
+        "attack": 45
+      },
+      "effect": null
+    },
+    {
+      "number": 4,
+      "name": "Watrigant",
+      "description": "Alors, la complexité des tours de Hanoï ?",
+      "category": "teacher",
+      "subject": "algo",
+      "rarity": "common",
+      "stats": {
+        "hp": 60,
+        "attack": 25
+      },
+      "effect": null
+    },
+    {
+      "number": 5,
+      "name": "Duchene",
+      "description": "Des feutres Velleda ? Pourquoi faire ? Voici des crayons Velleda.",
+      "category": "teacher",
+      "subject": "algo",
+      "rarity": "common",
+      "stats": {
+        "hp": 60,
+        "attack": 30
+      },
+      "effect": null
+    },
+    {
+      "number": 6,
+      "name": "Caniou",
+      "description": "Fais-moi un café. Non. Sudo fais-moi un café.",
+      "category": "teacher",
+      "subject": "sysres",
+      "rarity": "rare",
+      "stats": {
+        "hp": 95,
+        "attack": 40
+      },
+      "effect": null
+    },
+    {
+      "number": 7,
+      "name": "Vidal",
+      "description": "Java ? Pourquoi pas. Orienté objet ? Pourquoi pas. Géométrie dans l'espace et modulos négatifs ? J'achète !",
+      "category": "teacher",
+      "subject": "algo",
+      "rarity": "rare",
+      "stats": {
+        "hp": 90,
+        "attack": 30
+      },
+      "effect": null
+    },
+    {
+      "number": 8,
+      "name": "Hamamache",
+      "description": "Rien ne sert de courir... c'est tout, c'est la fin de la phrase.",
+      "category": "teacher",
+      "subject": "algo",
+      "rarity": "rare",
+      "stats": {
+        "hp": 95,
+        "attack": 35
+      },
+      "effect": null
+    },
+    {
+      "number": 9,
+      "name": "Mbarek",
+      "description": "Le saviez-vous ? Kubernetes vient d'un mot grec qui signifie « timonier ».",
+      "category": "teacher",
+      "subject": "sysres",
+      "rarity": "epic",
+      "stats": {
+        "hp": 110,
+        "attack": 45
+      },
+      "effect": null
+    },
+    {
+      "number": 10,
+      "name": "Busson",
+      "description": "Une VM dans une VM dans une VM : tout va bien.",
+      "category": "teacher",
+      "subject": "sysres",
+      "rarity": "common",
+      "stats": {
+        "hp": 75,
+        "attack": 30
+      },
+      "effect": null
+    },
+    {
+      "number": 11,
+      "name": "Ben Slimane",
+      "description": "Join, Cross Join, Join avec Join et Left Join sur la table joined.",
+      "category": "teacher",
+      "subject": "data",
+      "rarity": "common",
+      "stats": {
+        "hp": 80,
+        "attack": 30
+      },
+      "effect": null
+    },
+    {
+      "number": 12,
+      "name": "Osman",
+      "description": "Le QCM de Schrödinger.",
+      "category": "teacher",
+      "subject": "data",
+      "rarity": "common",
+      "stats": {
+        "hp": 60,
+        "attack": 30
+      },
+      "effect": null
+    },
+    {
+      "number": 13,
+      "name": "Pernelle",
+      "description": "La forge et Maven, chapitre 1. Bonus : j'ai mis vos notes en PDF sur Moodle.",
+      "category": "teacher",
+      "subject": "algo",
+      "rarity": "common",
+      "stats": {
+        "hp": 70,
+        "attack": 20
+      },
+      "effect": null
+    },
+    {
+      "number": 14,
+      "name": "Monet",
+      "description": "PHP : est-ce qu'il y a besoin de développer ?",
+      "category": "teacher",
+      "subject": "web",
+      "rarity": "rare",
+      "stats": {
+        "hp": 100,
+        "attack": 40
+      },
+      "effect": null
+    },
+    {
+      "number": 15,
+      "name": "Belkhatir",
+      "description": "Constrfen, bien sûr !",
+      "category": "teacher",
+      "subject": "algo",
+      "rarity": "epic",
+      "stats": {
+        "hp": 110,
+        "attack": 45
+      },
+      "effect": null
+    },
+    {
+      "number": 16,
+      "name": "Vacataire",
+      "description": "Il arrive, il enseigne, il repart. Entre-temps, il encaisse les coups à ta place.",
+      "category": "action",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "duo_shield",
+        "shield_hp": 30,
+        "teacher_attack_modifier": -10
+      }
+    },
+    {
+      "number": 17,
+      "name": "Soutenance",
+      "description": "Deux enseignants, un jury, un seul objectif : te faire briller.",
+      "category": "action",
+      "subject": null,
+      "rarity": "epic",
+      "stats": null,
+      "effect": {
+        "kind": "combine_attacks",
+        "duration": 1,
+        "pairing": "same_or_complementary"
+      }
+    },
+    {
+      "number": 18,
+      "name": "DS",
+      "description": "Silence dans la salle : le prof surveille et en profite pour récupérer.",
+      "category": "action",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "rest",
+        "skip_own_turn": true,
+        "heal": 10
+      }
+    },
+    {
+      "number": 19,
+      "name": "Café",
+      "description": "Le carburant officiel de l'IUT.",
+      "category": "object",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "buff",
+        "hp": 10,
+        "attack": 10
+      }
+    },
+    {
+      "number": 20,
+      "name": "Sandwich CROUS",
+      "description": "Digestion difficile : l'adversaire passe son tour.",
+      "category": "object",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "skip_turn",
+        "target": "opponent",
+        "turns": 1
+      }
+    },
+    {
+      "number": 21,
+      "name": "Blocus",
+      "description": "Cours en visio, motivation en veille : le terrain devient « visio » le temps d'un tour.",
+      "category": "object",
+      "subject": null,
+      "rarity": "epic",
+      "stats": null,
+      "effect": {
+        "kind": "attack_modifier",
+        "amount": -20,
+        "duration": 1,
+        "target": "opponent",
+        "immune_kinds": [
+          "support"
+        ],
+        "sets_terrain": "visio"
+      }
+    },
+    {
+      "number": 22,
+      "name": "Infirmerie",
+      "description": "Un tour à l'infirmerie : +20 PV, mais l'absence ne sera pas justifiée.",
+      "category": "object",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "heal",
+        "amount": 20,
+        "absences": 1
+      }
+    },
+    {
+      "number": 23,
+      "name": "Panne de Wi-Fi",
+      "description": "Eduroam ne répond plus : les matières qui ont besoin d'une connexion en souffrent.",
+      "category": "object",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "attack_modifier",
+        "amount": -15,
+        "duration": 1,
+        "target": "opponent",
+        "subjects": [
+          "web",
+          "data",
+          "cyber",
+          "sysres"
+        ]
+      }
+    },
+    {
+      "number": 24,
+      "name": "Moodle en maintenance",
+      "description": "Les supports sont introuvables, les objets de l'adversaire aussi.",
+      "category": "object",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "block_objects",
+        "target": "opponent",
+        "turns": 1
+      }
+    },
+    {
+      "number": 25,
+      "name": "Rendu à 23 h 59",
+      "description": "+30 d'attaque grâce à l'adrénaline, −10 PV à cause du stress.",
+      "category": "object",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "buff",
+        "hp": -10,
+        "attack": 30
+      }
+    },
+    {
+      "number": 26,
+      "name": "Clé USB trouvée au parking",
+      "description": "La curiosité est un vilain défaut... ou une bonne surprise. Une chance sur deux.",
+      "category": "object",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "gamble",
+        "chance": 50,
+        "win": {
+          "attack": 20
+        },
+        "lose": {
+          "hp": -20
+        }
+      }
+    },
+    {
+      "number": 27,
+      "name": "Jury de rattrapage",
+      "description": "Une seconde chance : un enseignant éliminé revient avec 30 PV.",
+      "category": "object",
+      "subject": null,
+      "rarity": "legendary",
+      "stats": null,
+      "effect": {
+        "kind": "revive",
+        "hp": 30
+      }
+    },
+    {
+      "number": 28,
+      "name": "Feutre Velleda sec",
+      "description": "Impossible d'écrire au tableau : l'attaque de l'adversaire baisse.",
+      "category": "object",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "attack_modifier",
+        "amount": -10,
+        "duration": 1,
+        "target": "opponent"
+      }
+    },
+    {
+      "number": 29,
+      "name": "Salle réseau",
+      "description": "Des baies, des câbles et un léger bourdonnement.",
+      "category": "place",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [
+          "sysres",
+          "cyber"
+        ],
+        "bonus": {
+          "attack": 10
+        },
+        "crit_chance_bonus": 20
+      }
+    },
+    {
+      "number": 30,
+      "name": "Salle serveurs",
+      "description": "Il y fait frais, et le bruit des ventilateurs couvre les questions.",
+      "category": "place",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [
+          "sysres",
+          "data"
+        ],
+        "bonus": {
+          "hp": 10
+        },
+        "crit_chance_bonus": 10
+      }
+    },
+    {
+      "number": 31,
+      "name": "Salle TP machines",
+      "description": "Un écran par étudiant, et le plugin qui plante.",
+      "category": "place",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [
+          "web",
+          "data"
+        ],
+        "bonus": {
+          "attack": 10
+        },
+        "crit_chance_bonus": 10
+      }
+    },
+    {
+      "number": 32,
+      "name": "Salle cyber",
+      "description": "Isolée du réseau, mais pas des challenges CTF.",
+      "category": "place",
+      "subject": null,
+      "rarity": "epic",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [
+          "cyber"
+        ],
+        "bonus": {
+          "attack": 10
+        },
+        "crit_chance_bonus": 20
+      }
+    },
+    {
+      "number": 33,
+      "name": "Amphithéâtre",
+      "description": "Un tableau, un micro, zéro ordinateur.",
+      "category": "place",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [
+          "maths",
+          "algo"
+        ],
+        "bonus": {
+          "hp": 10
+        },
+        "crit_chance_bonus": 10,
+        "penalized_subjects": [
+          "web",
+          "data",
+          "cyber"
+        ],
+        "penalty": {
+          "attack": -20
+        }
+      }
+    },
+    {
+      "number": 34,
+      "name": "Salle projet",
+      "description": "Post-it, café et deadline.",
+      "category": "place",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [
+          "web",
+          "algo"
+        ],
+        "bonus": {
+          "hp": 5,
+          "attack": 5
+        },
+        "crit_chance_bonus": 10
+      }
+    },
+    {
+      "number": 35,
+      "name": "Cafétéria",
+      "description": "Chaque pause fait du bien : tous les enseignants récupèrent 5 PV par tour.",
+      "category": "place",
+      "subject": null,
+      "rarity": "common",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [],
+        "regen": 5
+      }
+    },
+    {
+      "number": 36,
+      "name": "Bibliothèque",
+      "description": "Silence ! Ici, aucun coup critique n'est possible.",
+      "category": "place",
+      "subject": null,
+      "rarity": "rare",
+      "stats": null,
+      "effect": {
+        "kind": "terrain",
+        "favored_subjects": [],
+        "crit_disabled": true
+      }
+    }
+  ]
+}
