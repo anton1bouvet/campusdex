@@ -1,4 +1,5 @@
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -7,12 +8,14 @@ from main import app
 from src.monapp.config import (
     ConfigurationError,
     Settings,
+    build_card_repository,
     create_initial_admin,
     get_container,
     load_settings,
 )
 
 SECRET = "x" * 32
+CATALOG = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
 
 
 def test_load_settings_reads_secret_and_lifetime():
@@ -51,6 +54,15 @@ def test_load_settings_accepts_no_admin():
     assert load_settings({"JWT_SECRET": SECRET}).admin_username is None
 
 
+def test_load_settings_reads_the_catalog_file():
+    env = {"JWT_SECRET": SECRET, "CATALOG_FILE": "data/catalog.json"}
+    assert load_settings(env).catalog_file == Path("data/catalog.json")
+
+
+def test_load_settings_has_no_catalog_file_by_default():
+    assert load_settings({"JWT_SECRET": SECRET}).catalog_file is None
+
+
 def test_initial_admin_is_created_from_settings(register, user_repository):
     settings = Settings(SECRET, timedelta(hours=1), "chef", "motdepasse1")
     create_initial_admin(register, settings)
@@ -60,6 +72,16 @@ def test_initial_admin_is_created_from_settings(register, user_repository):
 def test_no_admin_is_created_without_credentials(register, user_repository):
     create_initial_admin(register, Settings(SECRET, timedelta(hours=1)))
     assert user_repository.find_by_username("chef") is None
+
+
+def test_card_repository_is_filled_from_the_catalog_file():
+    settings = Settings(SECRET, timedelta(hours=1), catalog_file=CATALOG)
+    assert build_card_repository(settings).list_all()
+
+
+def test_card_repository_is_empty_without_catalog_file():
+    settings = Settings(SECRET, timedelta(hours=1))
+    assert build_card_repository(settings).list_all() == []
 
 
 def test_application_refuses_to_start_without_secret(monkeypatch):
