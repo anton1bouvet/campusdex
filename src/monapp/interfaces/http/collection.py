@@ -15,7 +15,9 @@ from src.monapp.interfaces.http.schemas import (
 
 router = APIRouter(tags=["collection"])
 
-UNAUTHENTICATED = {401: {"model": ErrorResponse, "description": "Non authentifié"}}
+UNAUTHENTICATED: dict[int | str, dict[str, object]] = {
+    401: {"model": ErrorResponse, "description": "Non authentifié"},
+}
 
 
 @router.get(

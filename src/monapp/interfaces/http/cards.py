@@ -10,8 +10,7 @@ from src.monapp.interfaces.http.schemas import (
 )
 
 router = APIRouter(prefix="/cards", tags=["cards"])
-
-ADMIN_ONLY = {
+ADMIN_ONLY: dict[int | str, dict[str, object]] = {
     401: {"model": ErrorResponse, "description": "Non authentifié"},
     403: {"model": ErrorResponse, "description": "Réservé à l'administrateur"},
 }

@@ -1,6 +1,5 @@
-# infrastructure/jwt_token_service.py
 from datetime import timedelta
-from typing import Any
+from typing import cast
 
 import jwt
 
@@ -11,7 +10,7 @@ ALGORITHM = "HS256"
 
 
 class JwtTokenService:
-    """signed token JWT using our clock.py"""
+    """Jetons JWT signés. L'expiration suit l'horloge injectée, pas celle du système."""
 
     def __init__(self, secret: str, clock: Clock, lifetime: timedelta) -> None:
         self._secret = secret
@@ -25,11 +24,12 @@ class JwtTokenService:
 
     def read_user_id(self, token: str) -> str:
         payload = self._decode(token)
-        if payload["exp"] <= self._clock.now().timestamp():
+        expires_at = cast(float, payload["exp"])
+        if expires_at <= self._clock.now().timestamp():
             raise InvalidTokenError("Jeton expiré.")
         return str(payload["sub"])
 
-    def _decode(self, token: str) -> dict[str, Any]:
+    def _decode(self, token: str) -> dict[str, object]:
         try:
             return jwt.decode(
                 token,
