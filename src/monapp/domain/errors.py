@@ -32,3 +32,7 @@ class PermissionDeniedError(Exception):
 
 class UserNotFoundError(Exception):
     """Aucun utilisateur ne porte cet identifiant."""
+
+
+class InvalidCatalogFileError(Exception):
+    """Le fichier catalogue est illisible ou contient une carte invalide."""
