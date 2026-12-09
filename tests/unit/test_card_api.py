@@ -1,6 +1,3 @@
-from src.monapp.domain.card import Category
-
-
 def test_list_cards_returns_all_cards_sorted(api_client, repository, make_card):
     repository.add(make_card(number=2))
     repository.add(make_card(number=1))
@@ -9,9 +6,9 @@ def test_list_cards_returns_all_cards_sorted(api_client, repository, make_card):
     assert [card["number"] for card in response.json()] == [1, 2]
 
 
-def test_list_cards_filters_by_category(api_client, repository, make_card):
+def test_list_cards_filters_by_category(api_client, repository, make_card, make_place):
     repository.add(make_card(number=1))
-    repository.add(make_card(number=2, category=Category.PLACE, subject=None))
+    repository.add(make_place(number=2))
     response = api_client.get("/cards", params={"category": "place"})
     assert [card["number"] for card in response.json()] == [2]
 

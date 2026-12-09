@@ -78,13 +78,29 @@ def make_card():
             "name": "Busson",
             "description": "Roi de la virtualisation",
             "category": Category.TEACHER,
-            "subject": Subject.RESEAU,
+            "subject": Subject.SYSRES,
             "rarity": Rarity.RARE,
             "stats": Stats(hp=100, attack=30),
         }
         return Card(**{**data, **overrides})
 
     return _make_card
+
+
+@pytest.fixture
+def make_place(make_card):
+    """Fabrique de lieux valides : sans matière ni statistiques, avec un effet."""
+
+    def _make_place(**overrides) -> Card:
+        data = {
+            "category": Category.PLACE,
+            "subject": None,
+            "stats": None,
+            "effect": {"kind": "terrain"},
+        }
+        return make_card(**{**data, **overrides})
+
+    return _make_place
 
 
 @pytest.fixture
@@ -96,7 +112,7 @@ def make_card_data():
             "name": "Busson",
             "description": "Roi de la virtualisation",
             "category": Category.TEACHER,
-            "subject": Subject.RESEAU,
+            "subject": Subject.SYSRES,
             "rarity": Rarity.RARE,
             "hp": 100,
             "attack": 30,

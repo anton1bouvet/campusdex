@@ -23,6 +23,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import timedelta
 from functools import lru_cache
+from pathlib import Path
 
 from src.monapp.application.authenticate import Authenticate
 from src.monapp.application.card_repository import CardRepository
@@ -52,6 +53,7 @@ from src.monapp.infrastructure.in_memory_collection_repository import (
     InMemoryCollectionRepository,
 )
 from src.monapp.infrastructure.in_memory_user_repository import InMemoryUserRepository
+from src.monapp.infrastructure.json_catalog_loader import load_cards
 from src.monapp.infrastructure.jwt_token_service import JwtTokenService
 from src.monapp.infrastructure.scrypt_password_hasher import ScryptPasswordHasher
 from src.monapp.infrastructure.system_clock import SystemClock
@@ -73,6 +75,7 @@ class Settings:
     token_lifetime: timedelta
     admin_username: str | None = None
     admin_password: str | None = None
+    catalog_file: Path | None = None
 
 
 def load_settings(env: Mapping[str, str]) -> Settings:
@@ -83,7 +86,14 @@ def load_settings(env: Mapping[str, str]) -> Settings:
     password = env.get("ADMIN_PASSWORD") or None
     if (username is None) != (password is None):
         raise ConfigurationError("ADMIN_USERNAME et ADMIN_PASSWORD vont ensemble.")
-    return Settings(secret, _read_lifetime(env), username, password)
+    catalog = env.get("CATALOG_FILE") or None
+    return Settings(
+        secret,
+        _read_lifetime(env),
+        username,
+        password,
+        Path(catalog) if catalog else None,
+    )
 
 
 def _read_lifetime(env: Mapping[str, str]) -> timedelta:
@@ -153,13 +163,22 @@ def create_initial_admin(register: Register, settings: Settings) -> None:
         register.execute(settings.admin_username, settings.admin_password, Role.ADMIN)
 
 
+def build_card_repository(settings: Settings) -> InMemoryCardRepository:
+    """Catalogue en mémoire, rempli depuis le fichier JSON s'il est configuré."""
+    repository = InMemoryCardRepository()
+    if settings.catalog_file is not None:
+        for card in load_cards(settings.catalog_file):
+            repository.add(card)
+    return repository
+
+
 @lru_cache
 def get_container() -> Container:
     """Un seul conteneur pour toute l'application : c'est ici qu'on choisit les adapters."""
     settings = load_settings(os.environ)
     clock = SystemClock()
     adapters = Adapters(
-        cards=InMemoryCardRepository(),
+        cards=build_card_repository(settings),
         users=InMemoryUserRepository(),
         collections=InMemoryCollectionRepository(),
         hasher=ScryptPasswordHasher(),

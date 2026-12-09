@@ -116,7 +116,7 @@ Exemple de réponse de `GET /cards/7` :
   "name": "Busson",
   "description": "Roi de la virtualisation",
   "category": "teacher",
-  "subject": "reseau",
+  "subject": "sysres",
   "rarity": "rare",
   "hp": 100,
   "attack": 30
@@ -136,7 +136,7 @@ L'application lit sa configuration dans l'environnement (voir `.env.example`). L
 | `JWT_SECRET` | Clé de signature des jetons, 32 caractères minimum | Oui |
 | `JWT_LIFETIME_MINUTES` | Durée de vie d'un jeton en minutes, 60 par défaut | Non |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Compte administrateur créé au démarrage | Non, mais les deux vont ensemble |
-
+| `CATALOG_FILE` | Chemin du fichier JSON chargé dans le catalogue au démarrage (`data/catalog.json`) | Non, le catalogue est vide sans lui |
 L'application refuse de démarrer si `JWT_SECRET` est absent ou trop court.
 
 Pour générer un secret :
