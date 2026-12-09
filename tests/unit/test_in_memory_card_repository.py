@@ -27,9 +27,9 @@ def test_list_all_returns_cards_sorted_by_number(repository, make_card):
     assert [c.number for c in repository.list_all()] == [1, 2]
 
 
-def test_list_all_filters_by_category(repository, make_card):
+def test_list_all_filters_by_category(repository, make_card, make_place):
     repository.add(make_card(number=1))
-    repository.add(make_card(number=2, category=Category.PLACE, subject=None))
+    repository.add(make_place(number=2))
     places = repository.list_all(Category.PLACE)
     assert [c.number for c in places] == [2]
 

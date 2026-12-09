@@ -10,7 +10,7 @@ def make_payload():
             "name": "Busson",
             "description": "Roi de la virtualisation",
             "category": "teacher",
-            "subject": "reseau",
+            "subject": "sysres",
             "rarity": "rare",
             "hp": 100,
             "attack": 30,
