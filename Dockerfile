@@ -13,8 +13,12 @@ RUN useradd --create-home --uid 1000 app
 
 COPY --from=builder /install /usr/local
 WORKDIR /app
-COPY --chown=app:app main.py .
-COPY --chown=app:app src/ src/
+# Le code appartient à root : l'utilisateur app peut le lire, pas le modifier.
+COPY --chown=root:root main.py .
+COPY --chown=root:root src/ src/
+COPY --chown=root:root data/ data/
+
+ENV CATALOG_FILE=data/catalog.json
 
 USER app
 EXPOSE 8000
