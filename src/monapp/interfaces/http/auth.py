@@ -14,7 +14,6 @@ router = APIRouter(tags=["auth"])
 
 @router.post(
     "/auth/register",
-    response_model=UserResponse,
     status_code=201,
     responses={
         409: {"model": ErrorResponse, "description": "Nom déjà pris"},
@@ -29,7 +28,6 @@ def register(body: RegisterRequest, container: ContainerDep) -> UserResponse:
 
 @router.post(
     "/auth/login",
-    response_model=TokenResponse,
     responses={401: {"model": ErrorResponse, "description": "Identifiants invalides"}},
     summary="Se connecter",
 )
@@ -40,7 +38,6 @@ def login(body: LoginRequest, container: ContainerDep) -> TokenResponse:
 
 @router.get(
     "/me",
-    response_model=UserResponse,
     responses={401: {"model": ErrorResponse, "description": "Non authentifié"}},
     summary="Consulter son compte",
 )

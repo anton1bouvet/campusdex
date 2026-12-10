@@ -10,22 +10,21 @@ from src.monapp.interfaces.http.schemas import (
 )
 
 router = APIRouter(prefix="/cards", tags=["cards"])
+
 ADMIN_ONLY: dict[int | str, dict[str, object]] = {
     401: {"model": ErrorResponse, "description": "Non authentifié"},
     403: {"model": ErrorResponse, "description": "Réservé à l'administrateur"},
 }
 
 
-@router.get("", response_model=list[CardResponse], summary="Consulter le catalogue")
+@router.get("", summary="Consulter le catalogue")
 def list_cards(container: ContainerDep, category: Category | None = None) -> list[CardResponse]:
-    """Liste les cartes triées par numéro, filtrées par catégorie si demandé."""
     cards = container.list_catalog.execute(category)
     return [CardResponse.from_card(card) for card in cards]
 
 
 @router.get(
     "/{number}",
-    response_model=CardResponse,
     responses={404: {"model": ErrorResponse, "description": "Carte introuvable"}},
     summary="Consulter une fiche",
 )
@@ -36,7 +35,6 @@ def get_card(number: int, container: ContainerDep) -> CardResponse:
 
 @router.post(
     "",
-    response_model=CardResponse,
     status_code=201,
     dependencies=[Depends(require_admin)],
     responses={
@@ -54,7 +52,6 @@ def create_card(body: CreateCardRequest, container: ContainerDep) -> CardRespons
 
 @router.put(
     "/{number}",
-    response_model=CardResponse,
     dependencies=[Depends(require_admin)],
     responses={
         **ADMIN_ONLY,
@@ -64,6 +61,6 @@ def create_card(body: CreateCardRequest, container: ContainerDep) -> CardRespons
     summary="Modifier une carte",
 )
 def update_card(number: int, body: CardRequest, container: ContainerDep) -> CardResponse:
-    """Remplace les informations d'une carte existante."""
+
     card = container.update_card.execute(body.to_card_data(number))
     return CardResponse.from_card(card)

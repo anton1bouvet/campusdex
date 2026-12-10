@@ -12,8 +12,9 @@ def test_get_returns_card_that_was_added(repository, make_card):
 
 def test_add_fails_when_number_already_exists(repository, make_card):
     repository.add(make_card(number=1))
+    duplicate = make_card(number=1, name="Autre")
     with pytest.raises(CardAlreadyExistsError):
-        repository.add(make_card(number=1, name="Autre"))
+        repository.add(duplicate)
 
 
 def test_get_fails_when_number_is_unknown(repository):
@@ -41,5 +42,6 @@ def test_update_replaces_existing_card(repository, make_card):
 
 
 def test_update_fails_when_number_is_unknown(repository, make_card):
+    unknown = make_card(number=42)
     with pytest.raises(CardNotFoundError):
-        repository.update(make_card(number=42))
+        repository.update(unknown)

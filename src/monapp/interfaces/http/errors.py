@@ -1,4 +1,4 @@
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -15,12 +15,12 @@ from src.monapp.domain.errors import (
     UserNotFoundError,
 )
 
-Handler = Callable[[Request, Exception], Awaitable[JSONResponse]]
+Handler = Callable[[Request, Exception], JSONResponse]
 UNAUTHENTICATED = {"WWW-Authenticate": "Bearer"}
 
 
 def _json_error(status_code: int, headers: dict[str, str] | None = None) -> Handler:
-    async def handler(request: Request, error: Exception) -> JSONResponse:
+    def handler(request: Request, error: Exception) -> JSONResponse:
         return JSONResponse(
             status_code=status_code, content={"detail": str(error)}, headers=headers
         )
@@ -29,7 +29,6 @@ def _json_error(status_code: int, headers: dict[str, str] | None = None) -> Hand
 
 
 def register_error_handlers(app: FastAPI) -> None:
-
     app.add_exception_handler(CardNotFoundError, _json_error(404))
     app.add_exception_handler(UserNotFoundError, _json_error(404))
     app.add_exception_handler(CardAlreadyExistsError, _json_error(409))
