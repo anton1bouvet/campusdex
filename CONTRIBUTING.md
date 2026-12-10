@@ -202,17 +202,13 @@ Une tâche passe en « fait » lorsque toutes les conditions applicables sont re
 
 Ces consignes proviennent du README du gabarit de cours ; elles restent valables pour CampusDex.
 
-### Ce qu'il faut supprimer, et quand
+### Ce qui a été supprimé du gabarit
 
-Presque rien :
+Les exemples du gabarit ont été retirés une fois les premiers vrais cas d'usage en place (commit `cafdf89`) :
 
-| Fichier | Quand |
-|---|---|
-| `src/monapp/domain/greeting.py` | une fois notre premier vrai cas d'usage en place |
-| `tests/unit/test_greeting.py` | en même temps |
-| la route `/hello/{nom}` de `main.py` | en même temps |
-
-**Pas avant** : c'est ce qui garde le pipeline vert en attendant.
+- `src/monapp/domain/greeting.py` et son test `tests/unit/test_greeting.py` ;
+- la route `/hello/{nom}` de `main.py` ;
+- le dossier `katas/`.
 
 ### Ce qu'il ne faut jamais supprimer
 
