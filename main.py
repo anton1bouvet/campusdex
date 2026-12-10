@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="CampusDex", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="CampusDex", version="1.0.0", lifespan=lifespan)
 
 
 app.include_router(auth_router)
