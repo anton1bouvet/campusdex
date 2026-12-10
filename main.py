@@ -14,7 +14,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from src.monapp.config import get_container
-from src.monapp.domain.greeting import greet
 from src.monapp.interfaces.http.auth import router as auth_router
 from src.monapp.interfaces.http.cards import router as cards_router
 from src.monapp.interfaces.http.collection import router as collection_router
@@ -42,8 +41,3 @@ register_error_handlers(app)
 def health() -> dict[str, str]:
     """Sonde de vie."""
     return {"status": "ok"}
-
-
-@app.get("/hello/{name}", status_code=200, summary="Hello world")
-def hello(name: str) -> dict[str, str]:
-    return {"message": greet(name)}
