@@ -26,8 +26,9 @@ def test_token_is_rejected_after_expiry(token_service, clock):
 
 def test_token_signed_with_another_secret_is_rejected(token_service, clock):
     other = JwtTokenService("another-secret-another-secret-0123456789", clock, timedelta(hours=1))
+    token = other.issue("u1")
     with pytest.raises(InvalidTokenError):
-        token_service.read_user_id(other.issue("u1"))
+        token_service.read_user_id(token)
 
 
 def test_unsigned_token_is_rejected(token_service, clock):

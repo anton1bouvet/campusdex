@@ -10,5 +10,6 @@ def test_get_card_returns_requested_card(repository, make_card):
 
 
 def test_get_card_fails_when_number_is_unknown(repository):
+    use_case = GetCard(repository)
     with pytest.raises(CardNotFoundError):
-        GetCard(repository).execute(99)
+        use_case.execute(99)

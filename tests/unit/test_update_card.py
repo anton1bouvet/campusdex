@@ -12,5 +12,7 @@ def test_update_card_replaces_existing_card(repository, make_card_data):
 
 
 def test_update_card_fails_when_number_is_unknown(repository, make_card_data):
+    use_case = UpdateCard(repository)
+    unknown = make_card_data(number=42)
     with pytest.raises(CardNotFoundError):
-        UpdateCard(repository).execute(make_card_data(number=42))
+        use_case.execute(unknown)

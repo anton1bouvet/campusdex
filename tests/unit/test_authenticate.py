@@ -30,5 +30,6 @@ def test_authenticate_fails_when_token_is_expired(register, authenticate, token_
 
 
 def test_authenticate_fails_when_user_does_not_exist(authenticate, token_service):
+    token = token_service.issue("fantome")
     with pytest.raises(InvalidTokenError):
-        authenticate.execute(token_service.issue("fantome"))
+        authenticate.execute(token)

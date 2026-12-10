@@ -59,14 +59,15 @@ def test_load_cards_fails_when_file_is_not_json(tmp_path):
 
 
 def test_load_cards_fails_when_a_card_breaks_a_domain_rule(write_catalog):
-    broken = {**TEACHER, "stats": {"hp": 0, "attack": 30}}
+    path = write_catalog([{**TEACHER, "stats": {"hp": 0, "attack": 30}}])
     with pytest.raises(InvalidCatalogFileError):
-        load_cards(write_catalog([broken]))
+        load_cards(path)
 
 
 def test_load_cards_fails_for_an_unknown_category(write_catalog):
+    path = write_catalog([{**TEACHER, "category": "inconnue"}])
     with pytest.raises(InvalidCatalogFileError):
-        load_cards(write_catalog([{**TEACHER, "category": "inconnue"}]))
+        load_cards(path)
 
 
 def test_shipped_catalog_is_valid_and_numbered_without_gap():
