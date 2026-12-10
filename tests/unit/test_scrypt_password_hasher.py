@@ -18,7 +18,9 @@ def test_hash_does_not_contain_the_password():
 
 
 def test_same_password_gives_different_hashes_thanks_to_the_salt():
-    assert hasher.hash_password("motdepasse1") != hasher.hash_password("motdepasse1")
+    first = hasher.hash_password("motdepasse1")
+    second = hasher.hash_password("motdepasse1")
+    assert first != second
 
 
 def test_verify_rejects_a_malformed_hash():
