@@ -78,6 +78,75 @@ L’obtention de cartes par l’ouverture de boosters sera implémentée ultéri
 
 Dans cette évolution, la rareté influencera les probabilités d’obtention : les cartes communes seront plus probables à obtenir que les cartes légendaires. Les probabilités exactes restent à définir.
 
+## API
+
+L'API REST expose le catalogue, les comptes et les collections. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
+
+### Authentification
+
+Les routes protégées exigent un jeton d'accès, obtenu à la connexion et envoyé dans l'en-tête `Authorization: Bearer <jeton>`. Le jeton est valable une heure par défaut.
+
+- **401** : jeton absent, invalide ou expiré.
+- **403** : jeton valide, mais l'utilisateur n'a pas les droits nécessaires (par exemple un collectionneur qui tente de créer une carte).
+
+Un compte créé par `/auth/register` est toujours un collectionneur. Le compte administrateur est créé au démarrage à partir de la configuration (voir la section Configuration).
+
+### Routes
+
+| Méthode | Route                        | Accès | Description                                                                                       | Codes de retour |
+|---|------------------------------|---|---------------------------------------------------------------------------------------------------|---|
+| GET | `/cards`                     | Public | Liste les cartes triées par numéro. Filtre facultatif : `?category=teacher`, `place` ou `object`. | 200, 422 si la catégorie est inconnue |
+| GET | `/cards/{number}`            | Public | Renvoie la fiche d'une carte.                                                                     | 200, 404 si le numéro n'existe pas |
+| POST | `/cards`                     | **Administrateur** | Crée une carte. Le numéro est fourni dans le corps.                                               | 201, 401, 403, 409 si le numéro existe, 422 si les données sont invalides |
+| PUT | `/cards/{number}`            | **Administrateur** | Remplace les informations d'une carte.                                                            | 200, 401, 403, 404 si la carte est inconnue, 422 si les données sont invalides |
+| POST | `/auth/register`             | Public | Crée un compte collectionneur.                                                                    | 201, 409 si le nom est pris, 422 si les données sont invalides |
+| POST | `/auth/login`                | Public | Renvoie un jeton d'accès.                                                                         | 200, 401 si les identifiants sont invalides |
+| GET | `/me`                        | Connecté | Renvoie le compte connecté.                                                                       | 200, 401 |
+|GET	| `/me/collection`             |Connecté| 	Mes exemplaires	                                                                                 |200, 401|
+|GET	| `/me/collection/duplicates`	 |Connecté	|Mes doublons|	200, 401|
+|GET	|`/me/collection/missing`	|Connecté	|Mes cartes manquantes|	200, 401|
+|GET	|`/me/progress`|	Connecté	|Ma progression, entre 0 et 1	|200, 401|
+|POST	|`/admin/users/{user_id}/cards`|	Administrateur	|Attribue une carte à un utilisateur (transitoire, avant les boosters)	|201, 401, 403, 404|
+
+Exemple de réponse de `GET /cards/7` :
+
+```json
+{
+  "number": 7,
+  "name": "Busson",
+  "description": "Roi de la virtualisation",
+  "category": "teacher",
+  "subject": "sysres",
+  "rarity": "rare",
+  "hp": 100,
+  "attack": 30
+}
+```
+
+Les erreurs métier sont renvoyées au format `{"detail": "message"}`.
+
+Pour le moment, le catalogue et les comptes sont stockés en mémoire : ils sont vides au démarrage et perdus à l'arrêt.
+
+## Configuration
+
+L'application lit sa configuration dans l'environnement (voir `.env.example`). Le fichier `.env` contient des secrets : il n'est jamais versionné.
+
+| Variable | Rôle | Obligatoire |
+|---|---|---|
+| `JWT_SECRET` | Clé de signature des jetons, 32 caractères minimum | Oui |
+| `JWT_LIFETIME_MINUTES` | Durée de vie d'un jeton en minutes, 60 par défaut | Non |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Compte administrateur créé au démarrage | Non, mais les deux vont ensemble |
+| `CATALOG_FILE` | Chemin du fichier JSON chargé dans le catalogue au démarrage (`data/catalog.json`) | Non, le catalogue est vide sans lui |
+L'application refuse de démarrer si `JWT_SECRET` est absent ou trop court.
+
+Pour générer un secret :
+
+```bash
+uv run python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Lancer l'API : `uv run uvicorn main:app --reload --env-file .env`.
+
 ## Précautions sur le contenu
 
 Les cartes représentant des enseignants doivent rester bienveillantes.
@@ -95,8 +164,9 @@ Les cartes représentant des enseignants doivent rester bienveillantes.
 git clone <votre-depot> && cd <votre-depot>
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                      # doit etre vert
-uvicorn main:app --reload   # http://127.0.0.1:8000/docs
+pytest                                                # doit etre vert
+cp .env.example .env                                  # puis renseigner JWT_SECRET dans .env
+uvicorn main:app --reload --env-file .env             # http://127.0.0.1:8000/docs
 ```
 
 ### Variante avec uv
@@ -106,9 +176,10 @@ pas besoin de créer ni d'activer le venv à la main :
 
 ```bash
 git clone <votre-depot> && cd <votre-depot>
-uv sync --extra dev                    # cree .venv et installe tout, dev compris
-uv run pytest                          # doit etre vert
-uv run uvicorn main:app --reload       # http://127.0.0.1:8000/docs
+uv sync --extra dev                                   # cree .venv et installe tout, dev compris
+uv run pytest                                         # doit etre vert
+cp .env.example .env                                  # puis renseigner JWT_SECRET dans .env
+uv run uvicorn main:app --reload --env-file .env      # http://127.0.0.1:8000/docs
 ```
 
 `uv run` exécute la commande dans le `.venv` du projet, sans `source`.
