@@ -52,3 +52,7 @@ class NoFreeBoosterError(Exception):
 
 class InsufficientBalanceError(Exception):
     pass
+
+
+class UnknownBoosterTypeError(Exception):
+    pass
