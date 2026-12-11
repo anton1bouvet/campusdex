@@ -10,6 +10,7 @@ from src.monapp.application.claim_daily_reward import ClaimDailyReward
 from src.monapp.application.credit_wallet import CreditWallet
 from src.monapp.application.grant_card import GrantCard
 from src.monapp.application.instance_maker import InstanceMaker
+from src.monapp.application.open_booster import OpenBooster
 from src.monapp.application.register import Register
 from src.monapp.config import Adapters, build_container, get_container
 from src.monapp.domain.booster_stock import BoosterStock
@@ -68,6 +69,37 @@ def credit_wallet(user_repository):
 @pytest.fixture
 def claim_daily_reward(user_repository, clock):
     return ClaimDailyReward(user_repository, clock)
+
+
+@pytest.fixture
+def make_open_booster(
+    repository, user_repository, collection_repository, stock_repository, ids, clock
+):
+    def _make_open_booster(*rolls: float) -> OpenBooster:
+        maker = InstanceMaker(ids, clock)
+        return OpenBooster(
+            cards=repository,
+            users=user_repository,
+            collections=collection_repository,
+            stocks=stock_repository,
+            maker=maker,
+            clock=clock,
+            randoms=SequentialRandomSource(*rolls),
+        )
+
+    return _make_open_booster
+
+
+@pytest.fixture
+def seed_catalog(repository, make_card):
+    """Catalogue minimal : deux communes (1, 2) et une rare (3)."""
+
+    def _seed_catalog() -> None:
+        repository.add(make_card(number=1, name="Alice", rarity=Rarity.COMMON))
+        repository.add(make_card(number=2, name="Bob", rarity=Rarity.COMMON))
+        repository.add(make_card(number=3, name="Carla", rarity=Rarity.RARE))
+
+    return _seed_catalog
 
 
 @pytest.fixture
@@ -163,6 +195,18 @@ class SequentialIds:
     def new_id(self) -> str:
         self._count += 1
         return f"id-{self._count}"
+
+
+class SequentialRandomSource:
+    """Source aléatoire déterministe : renvoie les rolls préprogrammés, dans l'ordre."""
+
+    def __init__(self, *rolls: float) -> None:
+        self._rolls = list(rolls)
+
+    def next_float(self) -> float:
+        if not self._rolls:
+            raise AssertionError("Le tirage de test est épuisé : prévois plus de rolls.")
+        return self._rolls.pop(0)
 
 
 class FakePasswordHasher:
@@ -262,4 +306,5 @@ def adapters(
         tokens=token_service,
         ids=ids,
         clock=clock,
+        randoms=SequentialRandomSource(0.5),
     )
