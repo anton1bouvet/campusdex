@@ -44,3 +44,7 @@ class InvalidAmountError(ValueError):
 
 class NoDailyRewardError(Exception):
     pass
+
+
+class NoFreeBoosterError(Exception):
+    pass
