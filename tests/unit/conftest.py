@@ -6,6 +6,8 @@ import pytest
 
 from main import app
 from src.monapp.application.card_data import CardData
+from src.monapp.application.claim_daily_reward import ClaimDailyReward
+from src.monapp.application.credit_wallet import CreditWallet
 from src.monapp.application.grant_card import GrantCard
 from src.monapp.application.instance_maker import InstanceMaker
 from src.monapp.application.register import Register
@@ -52,6 +54,21 @@ def collection_repository() -> InMemoryCollectionRepository:
 def grant_card(repository, user_repository, collection_repository, ids, clock):
     maker = InstanceMaker(ids, clock)
     return GrantCard(repository, user_repository, collection_repository, maker)
+
+
+@pytest.fixture
+def credit_wallet(user_repository):
+    return CreditWallet(user_repository)
+
+
+@pytest.fixture
+def claim_daily_reward(user_repository, clock):
+    return ClaimDailyReward(user_repository, clock)
+
+
+@pytest.fixture
+def admin(register):
+    return register.execute("chef", "motdepasse1", Role.ADMIN)
 
 
 @pytest.fixture
