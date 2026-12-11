@@ -43,7 +43,9 @@ from src.monapp.application.id_generator import IdGenerator
 from src.monapp.application.instance_maker import InstanceMaker
 from src.monapp.application.list_catalog import ListCatalog
 from src.monapp.application.login import Login
+from src.monapp.application.open_booster import OpenBooster
 from src.monapp.application.password_hasher import PasswordHasher
+from src.monapp.application.random_source import RandomSource
 from src.monapp.application.register import Register
 from src.monapp.application.token_service import TokenService
 from src.monapp.application.update_card import UpdateCard
@@ -63,6 +65,7 @@ from src.monapp.infrastructure.json_catalog_loader import load_cards
 from src.monapp.infrastructure.jwt_token_service import JwtTokenService
 from src.monapp.infrastructure.scrypt_password_hasher import ScryptPasswordHasher
 from src.monapp.infrastructure.system_clock import SystemClock
+from src.monapp.infrastructure.system_random import SystemRandomSource
 from src.monapp.infrastructure.uuid_id_generator import UuidGenerator
 
 MIN_SECRET_LENGTH = 32
@@ -125,6 +128,7 @@ class Adapters:
     tokens: TokenService
     ids: IdGenerator
     clock: Clock
+    randoms: RandomSource
 
 
 @dataclass(frozen=True)
@@ -145,6 +149,7 @@ class Container:
     grant_card: GrantCard
     credit_wallet: CreditWallet
     claim_daily_reward: ClaimDailyReward
+    open_booster: OpenBooster
 
 
 def build_container(adapters: Adapters) -> Container:
@@ -165,6 +170,9 @@ def build_container(adapters: Adapters) -> Container:
         grant_card=GrantCard(a.cards, a.users, a.collections, maker),
         credit_wallet=CreditWallet(a.users),
         claim_daily_reward=ClaimDailyReward(a.users, a.clock),
+        open_booster=OpenBooster(
+            a.cards, a.users, a.collections, a.stocks, maker, a.clock, a.randoms
+        ),
     )
 
 
@@ -197,6 +205,7 @@ def get_container() -> Container:
         tokens=JwtTokenService(settings.jwt_secret, clock, settings.token_lifetime),
         ids=UuidGenerator(),
         clock=clock,
+        randoms=SystemRandomSource(),
     )
     container = build_container(adapters)
     create_initial_admin(container.register, settings)

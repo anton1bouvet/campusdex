@@ -2,7 +2,12 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from src.monapp.domain.errors import InvalidAmountError, InvalidUserError, NoDailyRewardError
+from src.monapp.domain.errors import (
+    InsufficientBalanceError,
+    InvalidAmountError,
+    InvalidUserError,
+    NoDailyRewardError,
+)
 from src.monapp.domain.user import (
     DAILY_REWARD,
     MIN_PASSWORD_LENGTH,
@@ -71,6 +76,28 @@ def test_credit_fails_when_amount_is_not_positive():
         user.credit(0)
     with pytest.raises(InvalidAmountError):
         user.credit(-10)
+
+
+def test_debit_returns_a_new_user_with_reduced_balance():
+    user = make_user(balance=100)
+    updated = user.debit(30)
+    assert updated.balance == 70
+    assert user.balance == 100
+
+
+def test_debit_fails_when_the_balance_is_insufficient():
+    user = make_user(balance=100)
+    with pytest.raises(InsufficientBalanceError):
+        user.debit(150)
+    assert user.balance == 100
+
+
+def test_debit_fails_when_amount_is_not_positive():
+    user = make_user()
+    with pytest.raises(InvalidAmountError):
+        user.debit(0)
+    with pytest.raises(InvalidAmountError):
+        user.debit(-10)
 
 
 def test_user_can_claim_the_daily_reward_initially():

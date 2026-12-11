@@ -48,3 +48,7 @@ class NoDailyRewardError(Exception):
 
 class NoFreeBoosterError(Exception):
     pass
+
+
+class InsufficientBalanceError(Exception):
+    pass
