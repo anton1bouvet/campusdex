@@ -32,7 +32,7 @@ class BoosterStock:
         if self.next_recharge_at is None:
             return self
         pending = self.pending
-        next_at = self.next_recharge_at
+        next_at: datetime | None = self.next_recharge_at
         while next_at is not None and now >= next_at and pending < MAX_PENDING:
             pending += 1
             if pending == MAX_PENDING:
@@ -44,7 +44,7 @@ class BoosterStock:
     def take(self, now: datetime) -> "BoosterStock":
         if self.pending == 0:
             raise NoFreeBoosterError("Aucun booster gratuit n'est disponible.")
-        next_at = self.next_recharge_at
+        next_at: datetime | None = self.next_recharge_at
         if next_at is None:
             next_at = now + RECHARGE_WINDOW
         return replace(self, pending=self.pending - 1, next_recharge_at=next_at)
