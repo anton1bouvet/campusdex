@@ -1,5 +1,12 @@
 # CampusDex
 
+## Auteurs
+
+- BEN LAFQIR Rayan
+- BOUVET Antonin
+- HEATH Thomas
+- QUILLON Florian
+
 ## Présentation
 
 CampusDex est une application de collection de cartes numériques représentant différents éléments de l’IUT, comme les enseignants, les lieux ou les objets.
@@ -87,7 +94,7 @@ L'obtention de cartes passe par l'ouverture de boosters, selon les règles fixé
 
 ## API
 
-L'API REST expose le catalogue, les comptes et les collections. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
+L'API REST expose le catalogue, les comptes, les collections, les boosters et le portefeuille. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
 
 ### Authentification
 
@@ -119,6 +126,7 @@ Un compte créé par `/auth/register` est toujours un collectionneur. Le compte 
 | POST | `/wallet/daily`              | Connecté | Réclame la récompense quotidienne (+100 IzlyDollars, une fois par 24 h).                          | 200, 401, 409 si déjà réclamée |
 | POST | `/admin/users/{user_id}/cards` | **Administrateur** | Attribue une carte à un utilisateur.                                                        | 201, 401, 403, 404 |
 | POST | `/admin/users/{user_id}/wallet` | **Administrateur** | Crédite le solde d'un utilisateur.                                                          | 200, 401, 403, 404, 422 si le montant n'est pas strictement positif |
+| GET | `/health` | Public | Sonde de vie de l'application.                                                              | 200 |
 
 Exemple de réponse de `GET /cards/7` :
 
@@ -131,7 +139,8 @@ Exemple de réponse de `GET /cards/7` :
   "subject": "sysres",
   "rarity": "rare",
   "hp": 100,
-  "attack": 30
+  "attack": 30,
+  "effect": null
 }
 ```
 
@@ -164,6 +173,12 @@ Lancer l'API : `uv run uvicorn main:app --reload --env-file .env`.
 Les cartes représentant des enseignants doivent rester bienveillantes.
 
 ***
+
+## Bilan du projet
+
+- **Architecture hexagonale** : les ports sont écrits dans le vocabulaire du métier ; passer de SQL à InMemory ne toucherait qu'un fichier, la composition root (`src/monapp/config.py`).
+- **TDD** : chaque fonctionnalité est née d'un test rouge validé avant l'implémentation verte, committés dans cet ordre.
+- **Points difficiles** : les exigences du Quality Gate SonarQube et des tests qui passaient sans couvrir la ligne visée.
 
 ## Documentation
 
