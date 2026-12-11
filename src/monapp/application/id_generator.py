@@ -1,4 +1,3 @@
-# application/id_generator.py
 from typing import Protocol
 
 

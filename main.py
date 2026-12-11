@@ -15,9 +15,11 @@ from fastapi import FastAPI
 
 from src.monapp.config import get_container
 from src.monapp.interfaces.http.auth import router as auth_router
+from src.monapp.interfaces.http.boosters import router as boosters_router
 from src.monapp.interfaces.http.cards import router as cards_router
 from src.monapp.interfaces.http.collection import router as collection_router
 from src.monapp.interfaces.http.errors import register_error_handlers
+from src.monapp.interfaces.http.wallet import router as wallet_router
 
 
 @asynccontextmanager
@@ -26,12 +28,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="CampusDex", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="CampusDex", version="1.1.0", lifespan=lifespan)
 
 
 app.include_router(auth_router)
 app.include_router(cards_router)
 app.include_router(collection_router)
+app.include_router(boosters_router)
+app.include_router(wallet_router)
 
 
 register_error_handlers(app)
@@ -39,5 +43,4 @@ register_error_handlers(app)
 
 @app.get("/health", status_code=200, summary="Vérifie que l'application répond")
 def health() -> dict[str, str]:
-    """Sonde de vie."""
     return {"status": "ok"}

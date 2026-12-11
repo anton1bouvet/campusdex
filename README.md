@@ -1,5 +1,12 @@
 # CampusDex
 
+## Auteurs
+
+- BEN LAFQIR Rayan
+- BOUVET Antonin
+- HEATH Thomas
+- QUILLON Florian
+
 ## Présentation
 
 CampusDex est une application de collection de cartes numériques représentant différents éléments de l’IUT, comme les enseignants, les lieux ou les objets.
@@ -10,25 +17,29 @@ Le projet repose sur deux aspects :
 
 ## Périmètre actuel
 
-La version actuelle du projet se concentre sur la consultation du catalogue et le suivi des collections.
+La version actuelle couvre la consultation du catalogue, le suivi des collections et l'obtention de cartes par ouverture de boosters, financée par un portefeuille en IzlyDollars.
 
-L’achat et l’ouverture de boosters, les échanges entre collectionneurs et les combats ne font pas partie de ce périmètre. Les statistiques sont des informations associées aux cartes ; elles ne sont pas utilisées pour un système de combat dans cette version.
+Les échanges entre collectionneurs et les combats ne font pas partie de ce périmètre. Les statistiques sont des informations associées aux cartes ; elles ne sont pas utilisées pour un système de combat dans cette version.
 
-## Fonctionnalités prévues
+## Fonctionnalités
 
 ### Collectionneur
 
 Le collectionneur peut :
 - Consulter le catalogue et les fiches des cartes.
 - Filtrer les cartes par catégorie.
+- Ouvrir des boosters : gratuitement via son stock de boosters gratuits, ou en les achetant avec ses IzlyDollars.
+- Consulter son solde et réclamer la récompense quotidienne.
 - Consulter sa collection, ses doublons et ses cartes manquantes.
 - Suivre sa progression.
 
 ### Administrateur
 
-L’administrateur peut :
+L'administrateur peut :
 - Créer des cartes dans le catalogue.
 - Modifier les cartes existantes.
+- Attribuer une carte à un collectionneur.
+- Créditer le solde d'un collectionneur.
 
 ## Organisation des données
 
@@ -72,15 +83,18 @@ Une collection appartient à un collectionneur et contient ses exemplaires.
 4. La progression correspond à la proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue.
 5. Les doublons n’augmentent pas la progression.
 
-## Évolution envisagée
+## Boosters et portefeuille
 
-L’obtention de cartes par l’ouverture de boosters sera implémentée ultérieurement.
+L'obtention de cartes passe par l'ouverture de boosters, selon les règles fixées par l'ADR 0003 :
 
-Dans cette évolution, la rareté influencera les probabilités d’obtention : les cartes communes seront plus probables à obtenir que les cartes légendaires. Les probabilités exactes restent à définir.
+- Deux boosters prédéfinis, sans configuration possible : le **classique** (4 slots dans la distribution complète 75 / 20 / 4 / 1 %, plus un slot dédié rare-ou-mieux 80 / 16 / 4 %) à 50 IzlyDollars, et le **premium** (5 slots rare-ou-mieux) à 200 IzlyDollars.
+- Le solde vaut 500 IzlyDollars à l'inscription. La récompense quotidienne ajoute 100 IzlyDollars, une seule fois par fenêtre de 24 heures, sur réclamation explicite du collectionneur.
+- Chaque collectionneur dispose d'un stock de boosters gratuits : 1 à l'inscription, rechargé d'un booster toutes les 12 heures, avec un plafond de 2 en attente. Ouvrir un booster gratuit ne débite pas le solde.
+- Chaque slot du booster est tiré dans la distribution de rareté associée ; si le catalogue ne contient aucune carte de la rareté tirée, le tirage se replie sur la rareté disponible la plus proche.
 
 ## API
 
-L'API REST expose le catalogue, les comptes et les collections. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
+L'API REST expose le catalogue, les comptes, les collections, les boosters et le portefeuille. La documentation interactive (OpenAPI) est disponible sur `/docs` quand l'API tourne.
 
 ### Authentification
 
@@ -102,11 +116,17 @@ Un compte créé par `/auth/register` est toujours un collectionneur. Le compte 
 | POST | `/auth/register`             | Public | Crée un compte collectionneur.                                                                    | 201, 409 si le nom est pris, 422 si les données sont invalides |
 | POST | `/auth/login`                | Public | Renvoie un jeton d'accès.                                                                         | 200, 401 si les identifiants sont invalides |
 | GET | `/me`                        | Connecté | Renvoie le compte connecté.                                                                       | 200, 401 |
-|GET	| `/me/collection`             |Connecté| 	Mes exemplaires	                                                                                 |200, 401|
-|GET	| `/me/collection/duplicates`	 |Connecté	|Mes doublons|	200, 401|
-|GET	|`/me/collection/missing`	|Connecté	|Mes cartes manquantes|	200, 401|
-|GET	|`/me/progress`|	Connecté	|Ma progression, entre 0 et 1	|200, 401|
-|POST	|`/admin/users/{user_id}/cards`|	Administrateur	|Attribue une carte à un utilisateur (transitoire, avant les boosters)	|201, 401, 403, 404|
+| GET | `/me/collection`             | Connecté | Mes exemplaires.                                                                                  | 200, 401 |
+| GET | `/me/collection/duplicates`  | Connecté | Mes doublons.                                                                                     | 200, 401 |
+| GET | `/me/collection/missing`     | Connecté | Mes cartes manquantes.                                                                            | 200, 401 |
+| GET | `/me/progress`               | Connecté | Ma progression, entre 0 et 1.                                                                     | 200, 401 |
+| GET | `/boosters`                  | Public | Liste les boosters proposés à la vente, avec leur prix en IzlyDollars.                             | 200 |
+| POST | `/boosters/{type}/open`      | Connecté | Ouvre un booster : gratuit si `"free": true` (consomme le stock), payant sinon. Renvoie les 5 cartes obtenues. | 200, 401, 404 si le type est inconnu, 409 si le stock gratuit est vide ou le solde insuffisant |
+| GET | `/wallet`                    | Connecté | Renvoie mon solde en IzlyDollars.                                                                 | 200, 401 |
+| POST | `/wallet/daily`              | Connecté | Réclame la récompense quotidienne (+100 IzlyDollars, une fois par 24 h).                          | 200, 401, 409 si déjà réclamée |
+| POST | `/admin/users/{user_id}/cards` | **Administrateur** | Attribue une carte à un utilisateur.                                                        | 201, 401, 403, 404 |
+| POST | `/admin/users/{user_id}/wallet` | **Administrateur** | Crédite le solde d'un utilisateur.                                                          | 200, 401, 403, 404, 422 si le montant n'est pas strictement positif |
+| GET | `/health` | Public | Sonde de vie de l'application.                                                              | 200 |
 
 Exemple de réponse de `GET /cards/7` :
 
@@ -119,7 +139,8 @@ Exemple de réponse de `GET /cards/7` :
   "subject": "sysres",
   "rarity": "rare",
   "hp": 100,
-  "attack": 30
+  "attack": 30,
+  "effect": null
 }
 ```
 
@@ -152,6 +173,12 @@ Lancer l'API : `uv run uvicorn main:app --reload --env-file .env`.
 Les cartes représentant des enseignants doivent rester bienveillantes.
 
 ***
+
+## Bilan du projet
+
+- **Architecture hexagonale** : les ports sont écrits dans le vocabulaire du métier ; passer de SQL à InMemory ne toucherait qu'un fichier, la composition root (`src/monapp/config.py`).
+- **TDD** : chaque fonctionnalité est née d'un test rouge validé avant l'implémentation verte, committés dans cet ordre.
+- **Points difficiles** : les exigences du Quality Gate SonarQube et des tests qui passaient sans couvrir la ligne visée.
 
 ## Documentation
 

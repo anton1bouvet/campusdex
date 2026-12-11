@@ -1,5 +1,3 @@
-"""fake user repository"""
-
 from src.monapp.domain.errors import UserAlreadyExistsError
 from src.monapp.domain.user import User
 
@@ -11,6 +9,9 @@ class InMemoryUserRepository:
     def add(self, user: User) -> None:
         if self.find_by_username(user.username) is not None:
             raise UserAlreadyExistsError(f"Le nom {user.username} est déjà pris.")
+        self._users[user.id] = user
+
+    def save(self, user: User) -> None:
         self._users[user.id] = user
 
     def find_by_username(self, username: str) -> User | None:

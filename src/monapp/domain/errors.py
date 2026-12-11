@@ -1,38 +1,58 @@
 class InvalidCardError(ValueError):
-    """Une règle métier sur la carte est violée."""
+    pass
 
 
 class CardNotFoundError(Exception):
-    """Aucune carte du catalogue ne porte ce numéro."""
+    pass
 
 
 class CardAlreadyExistsError(Exception):
-    """La carte existe déjà dans le catalogue."""
+    pass
 
 
 class InvalidUserError(ValueError):
-    """Une règle métier sur l'utilisateur est violée."""
+    pass
 
 
 class UserAlreadyExistsError(Exception):
-    """Ce nom d'utilisateur est déjà pris."""
+    pass
 
 
 class InvalidCredentialsError(Exception):
-    """Le nom d'utilisateur ou le mot de passe est incorrect."""
+    pass
 
 
 class InvalidTokenError(Exception):
-    """Le jeton d'accès est absent, invalide ou expiré."""
+    pass
 
 
 class PermissionDeniedError(Exception):
-    """L'utilisateur est identifié mais n'a pas les droits nécessaires."""
+    pass
 
 
 class UserNotFoundError(Exception):
-    """Aucun utilisateur ne porte cet identifiant."""
+    pass
 
 
 class InvalidCatalogFileError(Exception):
-    """Le fichier catalogue est illisible ou contient une carte invalide."""
+    pass
+
+
+class InvalidAmountError(ValueError):
+    pass
+
+
+class NoDailyRewardError(Exception):
+    pass
+
+
+class NoFreeBoosterError(Exception):
+    pass
+
+
+class InsufficientBalanceError(Exception):
+    pass
+
+
+class UnknownBoosterTypeError(Exception):
+    pass

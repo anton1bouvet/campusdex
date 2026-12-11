@@ -31,11 +31,19 @@ Ce glossaire décrit le vocabulaire du projet. La colonne « Code » donne le no
 | Points de vie (PV) | Statistique de résistance d’un enseignant. Valeur entière strictement positive. | `hp` |
 | Attaque | Statistique de puissance d’un enseignant. Valeur entière positive ou nulle. | `attack` |
 | Effet | Comportement propre à une carte action, objet ou lieu, décrit par un type (`kind`) et ses paramètres. Absent des cartes enseignant. | `effect` |
-| Rareté | Classification d’une carte : commune, rare, épique ou légendaire. Elle n’intervient pas dans un mécanisme d’obtention dans le périmètre actuel. | `Rarity` (`COMMON`, `RARE`, `EPIC`, `LEGENDARY`) |
+| Rareté | Classification d’une carte : commune, rare, épique ou légendaire. Elle détermine la probabilité d’obtenir la carte dans un booster (voir tirage). | `Rarity` (`COMMON`, `RARE`, `EPIC`, `LEGENDARY`) |
 | Doublon | Exemplaire supplémentaire d’une carte dont le collectionneur possède déjà un exemplaire. Parmi les exemplaires d’une même carte, le plus ancien est l’original, les autres sont des doublons. | `find_duplicates` |
 | Carte manquante | Carte du catalogue dont le collectionneur ne possède aucun exemplaire. | `find_missing` |
 | Progression | Proportion de cartes distinctes possédées par rapport au nombre total de cartes du catalogue, comprise entre 0 et 1. Les doublons ne sont pas comptabilisés. Elle vaut 0 si le catalogue est vide. | `compute_progress` |
 | Fichier catalogue | Fichier JSON contenant les cartes chargées au démarrage de l’application (`CATALOG_FILE`). | `load_cards` |
+| Booster | Paquet de 5 cartes obtenues par tirage, prédéfini en deux types sans configuration possible : le classique et le premium. Décision à l’ADR 0003. | `BoosterType` (`CLASSIC`, `PREMIUM`) |
+| Tirage | Sélection des cartes d’un booster : chaque slot est tiré dans une distribution de rareté à partir d’un nombre de `[0, 1)` fourni par une source aléatoire injectée, jamais par un module d’aléatoire appelé directement. | `pick_rarity`, `RandomSource` |
+| Slot dédié | Slot du booster classique garanti « rare ou mieux » : il est tiré dans la distribution renormalisée 80 / 16 / 4 % au lieu de la distribution complète, ce qui garantit au moins une carte rare ou mieux par booster classique. | `RARE_OR_BETTER` |
+| Repli de rareté | Comportement du tirage quand le catalogue ne contient aucune carte de la rareté demandée : le pool de cartes retombe sur la meilleure rareté disponible plutôt que d’échouer. | `pool_for_rarity` |
+| IzlyDollar | Monnaie du jeu, unité du solde d’un collectionneur. Elle permet d’acheter des boosters payants. | `balance` |
+| Solde | Montant d’IzlyDollars d’un collectionneur, toujours positif ou nul. Il vaut 500 à l’inscription, est augmenté par la récompense quotidienne et le crédit administrateur, et diminué par l’achat d’un booster payant. | `User.balance` |
+| Récompense quotidienne | Gain de 100 IzlyDollars réclamé explicitement par le collectionneur, une seule fois par fenêtre de 24 heures. Elle n’est jamais créditée automatiquement à la connexion. | `ClaimDailyReward` |
+| Stock de boosters gratuits | Compteur de boosters gratuits d’un collectionneur : il recharge un booster toutes les 12 heures et se cumule jusqu’à un plafond de 2 en attente. Ouvrir un booster gratuit décrémente ce compteur sans débiter le solde. | `BoosterStock` |
 
 ## Règles de validité d’une carte
 
@@ -61,7 +69,9 @@ Ce glossaire décrit le vocabulaire du projet. La colonne « Code » donne le no
 | Suivre sa progression | Consulter la proportion de cartes distinctes possédées. |
 | Créer une carte | Ajouter une nouvelle carte au catalogue, en tant qu’administrateur. |
 | Modifier une carte | Mettre à jour les informations d’une carte du catalogue, en tant qu’administrateur. |
-| Attribuer une carte | Ajouter un exemplaire à la collection d’un collectionneur, en tant qu’administrateur. Action transitoire, remplacée par l’ouverture des boosters. |
+| Attribuer une carte | Ajouter un exemplaire à la collection d’un collectionneur, en tant qu’administrateur. Action de support maintenue pendant la transition ; l’obtention normale passe désormais par l’ouverture des boosters (ADR 0003). |
+| Ouvrir un booster | Obtenir 5 cartes par tirage : gratuit si le stock de boosters gratuits en contient une, sinon payant en IzlyDollars. Les exemplaires obtenus rejoignent la collection, les doublons compris. |
+| Réclamer sa récompense quotidienne | Recevoir 100 IzlyDollars, une fois par fenêtre de 24 heures, sur réclamation explicite du collectionneur. |
 
 ## Duels (évolution envisagée)
 
@@ -74,4 +84,4 @@ Ces termes préparent l’itération « duels » (voir `regles-duel.md`). Ils ne
 | Avantage de matière | Relation entre deux matières : la matière qui a l’avantage augmente ses chances de coup critique contre l’autre. | — |
 | Coup critique | Attaque qui ajoute 10 points d’attaque. Sa probabilité dépend des avantages de matière et du terrain. | — |
 | Matière de soutien | Matière complémentaire (gestion de projet, langues…). Ses enseignants se jouent obligatoirement en duo avec un enseignant d’une matière principale. | — |
-| Duo | Association de deux cartes jouées ensemble (vacataire, soutenance, matière de soutien). | — |une carte | Ajouter un exemplaire à la collection d'un collectionneur, en tant qu'administrateur. Action transitoire, remplacée par l'ouverture des boosters. |
+| Duo | Association de deux cartes jouées ensemble (vacataire, soutenance, matière de soutien). | — |

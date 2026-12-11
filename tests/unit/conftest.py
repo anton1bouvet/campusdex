@@ -1,18 +1,23 @@
-"""shared fixtures"""
-
 from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from main import app
 from src.monapp.application.card_data import CardData
+from src.monapp.application.claim_daily_reward import ClaimDailyReward
+from src.monapp.application.credit_wallet import CreditWallet
 from src.monapp.application.grant_card import GrantCard
 from src.monapp.application.instance_maker import InstanceMaker
+from src.monapp.application.open_booster import OpenBooster
 from src.monapp.application.register import Register
 from src.monapp.config import Adapters, build_container, get_container
+from src.monapp.domain.booster_stock import BoosterStock
 from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
 from src.monapp.domain.card_instance import CardInstance
 from src.monapp.domain.user import Role, User
+from src.monapp.infrastructure.in_memory_booster_stock_repository import (
+    InMemoryBoosterStockRepository,
+)
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
 )
@@ -23,13 +28,13 @@ from src.monapp.infrastructure.in_memory_user_repository import (
     InMemoryUserRepository,
 )
 from src.monapp.infrastructure.jwt_token_service import JwtTokenService
+from src.monapp.infrastructure.system_random import SystemRandomSource
 
 TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
 
 @pytest.fixture
 def make_instance():
-    """Fabrique d'exemplaires valides ; on ne surcharge que le champ testé."""
 
     def _make_instance(**overrides) -> CardInstance:
         data = {
@@ -52,6 +57,51 @@ def collection_repository() -> InMemoryCollectionRepository:
 def grant_card(repository, user_repository, collection_repository, ids, clock):
     maker = InstanceMaker(ids, clock)
     return GrantCard(repository, user_repository, collection_repository, maker)
+
+
+@pytest.fixture
+def credit_wallet(user_repository):
+    return CreditWallet(user_repository)
+
+
+@pytest.fixture
+def claim_daily_reward(user_repository, clock):
+    return ClaimDailyReward(user_repository, clock)
+
+
+@pytest.fixture
+def make_open_booster(
+    repository, user_repository, collection_repository, stock_repository, ids, clock
+):
+    def _make_open_booster(*rolls: float) -> OpenBooster:
+        maker = InstanceMaker(ids, clock)
+        return OpenBooster(
+            cards=repository,
+            users=user_repository,
+            collections=collection_repository,
+            stocks=stock_repository,
+            maker=maker,
+            clock=clock,
+            randoms=SequentialRandomSource(*rolls),
+        )
+
+    return _make_open_booster
+
+
+@pytest.fixture
+def seed_catalog(repository, make_card):
+
+    def _seed_catalog() -> None:
+        repository.add(make_card(number=1, name="Alice", rarity=Rarity.COMMON))
+        repository.add(make_card(number=2, name="Bob", rarity=Rarity.COMMON))
+        repository.add(make_card(number=3, name="Carla", rarity=Rarity.RARE))
+
+    return _seed_catalog
+
+
+@pytest.fixture
+def admin(register):
+    return register.execute("chef", "motdepasse1", Role.ADMIN)
 
 
 @pytest.fixture
@@ -89,7 +139,6 @@ def make_card():
 
 @pytest.fixture
 def make_place(make_card):
-    """Fabrique de lieux valides : sans matière ni statistiques, avec un effet."""
 
     def _make_place(**overrides) -> Card:
         data = {
@@ -144,6 +193,17 @@ class SequentialIds:
         return f"id-{self._count}"
 
 
+class SequentialRandomSource:
+
+    def __init__(self, *rolls: float) -> None:
+        self._rolls = list(rolls)
+
+    def next_float(self) -> float:
+        if not self._rolls:
+            raise AssertionError("Le tirage de test est épuisé : prévois plus de rolls.")
+        return self._rolls.pop(0)
+
+
 class FakePasswordHasher:
 
     def hash_password(self, password: str) -> str:
@@ -179,8 +239,26 @@ def token_service(clock) -> JwtTokenService:
 
 
 @pytest.fixture
-def register(user_repository, hasher, ids) -> Register:
-    return Register(user_repository, hasher, ids)
+def register(user_repository, hasher, ids, stock_repository, clock) -> Register:
+    return Register(user_repository, hasher, ids, stock_repository, clock)
+
+
+@pytest.fixture
+def stock_repository():
+    return InMemoryBoosterStockRepository()
+
+
+@pytest.fixture
+def make_booster_stock():
+    def _make_booster_stock(**overrides) -> BoosterStock:
+        data = {
+            "owner_id": "thomas",
+            "pending": 1,
+            "next_recharge_at": datetime(2026, 1, 2, 12, 0, tzinfo=UTC),
+        }
+        return BoosterStock(**{**data, **overrides})
+
+    return _make_booster_stock
 
 
 def _bearer(token: str) -> dict[str, str]:
@@ -205,14 +283,23 @@ def admin_headers(register, token_service) -> dict[str, str]:
 
 @pytest.fixture
 def adapters(
-    repository, user_repository, collection_repository, hasher, token_service, ids, clock
+    repository,
+    user_repository,
+    collection_repository,
+    stock_repository,
+    hasher,
+    token_service,
+    ids,
+    clock,
 ) -> Adapters:
     return Adapters(
         cards=repository,
         users=user_repository,
         collections=collection_repository,
+        stocks=stock_repository,
         hasher=hasher,
         tokens=token_service,
         ids=ids,
         clock=clock,
+        randoms=SystemRandomSource(),
     )
