@@ -30,6 +30,7 @@ from src.monapp.infrastructure.in_memory_user_repository import (
     InMemoryUserRepository,
 )
 from src.monapp.infrastructure.jwt_token_service import JwtTokenService
+from src.monapp.infrastructure.system_random import SystemRandomSource
 
 TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
@@ -306,5 +307,5 @@ def adapters(
         tokens=token_service,
         ids=ids,
         clock=clock,
-        randoms=SequentialRandomSource(0.5),
+        randoms=SystemRandomSource(),
     )
