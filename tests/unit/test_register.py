@@ -43,3 +43,10 @@ def test_register_stores_nothing_when_password_is_too_short(register, user_repos
 
 def test_register_grants_the_initial_balance(register):
     assert register.execute("thomas", "motdepasse1").balance == 500
+
+
+def test_register_creates_an_initial_booster_stock(register, stock_repository):
+    user = register.execute("thomas", "motdepasse1")
+    stock = stock_repository.find_for_owner(user.id)
+    assert stock is not None
+    assert stock.pending == 1

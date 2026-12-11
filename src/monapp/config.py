@@ -26,6 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from src.monapp.application.authenticate import Authenticate
+from src.monapp.application.booster_stock_repository import BoosterStockRepository
 from src.monapp.application.card_repository import CardRepository
 from src.monapp.application.claim_daily_reward import ClaimDailyReward
 from src.monapp.application.clock import Clock
@@ -48,6 +49,9 @@ from src.monapp.application.token_service import TokenService
 from src.monapp.application.update_card import UpdateCard
 from src.monapp.application.user_repository import UserRepository
 from src.monapp.domain.user import Role
+from src.monapp.infrastructure.in_memory_booster_stock_repository import (
+    InMemoryBoosterStockRepository,
+)
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
 )
@@ -116,6 +120,7 @@ class Adapters:
     cards: CardRepository
     users: UserRepository
     collections: CollectionRepository
+    stocks: BoosterStockRepository
     hasher: PasswordHasher
     tokens: TokenService
     ids: IdGenerator
@@ -150,7 +155,7 @@ def build_container(adapters: Adapters) -> Container:
         get_card=GetCard(a.cards),
         create_card=CreateCard(a.cards),
         update_card=UpdateCard(a.cards),
-        register=Register(a.users, a.hasher, a.ids),
+        register=Register(a.users, a.hasher, a.ids, a.stocks, a.clock),
         login=Login(a.users, a.hasher, a.tokens),
         authenticate=Authenticate(a.users, a.tokens),
         get_collection=GetCollection(a.collections),
@@ -187,6 +192,7 @@ def get_container() -> Container:
         cards=build_card_repository(settings),
         users=InMemoryUserRepository(),
         collections=InMemoryCollectionRepository(),
+        stocks=InMemoryBoosterStockRepository(),
         hasher=ScryptPasswordHasher(),
         tokens=JwtTokenService(settings.jwt_secret, clock, settings.token_lifetime),
         ids=UuidGenerator(),

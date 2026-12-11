@@ -12,9 +12,13 @@ from src.monapp.application.grant_card import GrantCard
 from src.monapp.application.instance_maker import InstanceMaker
 from src.monapp.application.register import Register
 from src.monapp.config import Adapters, build_container, get_container
+from src.monapp.domain.booster_stock import BoosterStock
 from src.monapp.domain.card import Card, Category, Rarity, Stats, Subject
 from src.monapp.domain.card_instance import CardInstance
 from src.monapp.domain.user import Role, User
+from src.monapp.infrastructure.in_memory_booster_stock_repository import (
+    InMemoryBoosterStockRepository,
+)
 from src.monapp.infrastructure.in_memory_card_repository import (
     InMemoryCardRepository,
 )
@@ -196,8 +200,26 @@ def token_service(clock) -> JwtTokenService:
 
 
 @pytest.fixture
-def register(user_repository, hasher, ids) -> Register:
-    return Register(user_repository, hasher, ids)
+def register(user_repository, hasher, ids, stock_repository, clock) -> Register:
+    return Register(user_repository, hasher, ids, stock_repository, clock)
+
+
+@pytest.fixture
+def stock_repository():
+    return InMemoryBoosterStockRepository()
+
+
+@pytest.fixture
+def make_booster_stock():
+    def _make_booster_stock(**overrides) -> BoosterStock:
+        data = {
+            "owner_id": "thomas",
+            "pending": 1,
+            "next_recharge_at": datetime(2026, 1, 2, 12, 0, tzinfo=UTC),
+        }
+        return BoosterStock(**{**data, **overrides})
+
+    return _make_booster_stock
 
 
 def _bearer(token: str) -> dict[str, str]:
@@ -222,12 +244,20 @@ def admin_headers(register, token_service) -> dict[str, str]:
 
 @pytest.fixture
 def adapters(
-    repository, user_repository, collection_repository, hasher, token_service, ids, clock
+    repository,
+    user_repository,
+    collection_repository,
+    stock_repository,
+    hasher,
+    token_service,
+    ids,
+    clock,
 ) -> Adapters:
     return Adapters(
         cards=repository,
         users=user_repository,
         collections=collection_repository,
+        stocks=stock_repository,
         hasher=hasher,
         tokens=token_service,
         ids=ids,
