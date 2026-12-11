@@ -4,7 +4,6 @@ from datetime import datetime
 
 @dataclass(frozen=True)
 class CardInstance:
-    """Exemple of an Owned card"""
 
     id: str
     card_number: int

@@ -1,4 +1,3 @@
-# application/register.py
 from src.monapp.application.booster_stock_repository import BoosterStockRepository
 from src.monapp.application.clock import Clock
 from src.monapp.application.id_generator import IdGenerator

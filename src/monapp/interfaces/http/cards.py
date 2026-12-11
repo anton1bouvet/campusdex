@@ -29,7 +29,6 @@ def list_cards(container: ContainerDep, category: Category | None = None) -> lis
     summary="Consulter une fiche",
 )
 def get_card(number: int, container: ContainerDep) -> CardResponse:
-    """Renvoie la fiche d'une carte."""
     return CardResponse.from_card(container.get_card.execute(number))
 
 
@@ -45,7 +44,7 @@ def get_card(number: int, container: ContainerDep) -> CardResponse:
     summary="Créer une carte",
 )
 def create_card(body: CreateCardRequest, container: ContainerDep) -> CardResponse:
-    """Ajoute une carte au catalogue."""
+
     card = container.create_card.execute(body.to_card_data(body.number))
     return CardResponse.from_card(card)
 

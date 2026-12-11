@@ -3,7 +3,6 @@ import pytest
 
 @pytest.fixture
 def make_payload():
-    """Fabrique de corps JSON valides, sans le numéro."""
 
     def _make_payload(**overrides) -> dict:
         data = {
@@ -22,7 +21,6 @@ def make_payload():
 
 @pytest.fixture
 def admin_client(api_client, admin_headers):
-    """Client HTTP déjà authentifié comme administrateur."""
     api_client.headers.update(admin_headers)
     return api_client
 

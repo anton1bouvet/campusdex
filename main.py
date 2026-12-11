@@ -43,5 +43,4 @@ register_error_handlers(app)
 
 @app.get("/health", status_code=200, summary="Vérifie que l'application répond")
 def health() -> dict[str, str]:
-    """Sonde de vie."""
     return {"status": "ok"}

@@ -24,7 +24,6 @@ class Role(Enum):
 
 @dataclass(frozen=True)
 class User:
-    """user account"""
 
     id: str
     username: str

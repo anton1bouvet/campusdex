@@ -1,5 +1,3 @@
-"""shared fixtures"""
-
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -37,7 +35,6 @@ TEST_JWT_SECRET = "test-secret-for-unit-tests-only-0123456789"
 
 @pytest.fixture
 def make_instance():
-    """Fabrique d'exemplaires valides ; on ne surcharge que le champ testé."""
 
     def _make_instance(**overrides) -> CardInstance:
         data = {
@@ -93,7 +90,6 @@ def make_open_booster(
 
 @pytest.fixture
 def seed_catalog(repository, make_card):
-    """Catalogue minimal : deux communes (1, 2) et une rare (3)."""
 
     def _seed_catalog() -> None:
         repository.add(make_card(number=1, name="Alice", rarity=Rarity.COMMON))
@@ -143,7 +139,6 @@ def make_card():
 
 @pytest.fixture
 def make_place(make_card):
-    """Fabrique de lieux valides : sans matière ni statistiques, avec un effet."""
 
     def _make_place(**overrides) -> Card:
         data = {
@@ -199,7 +194,6 @@ class SequentialIds:
 
 
 class SequentialRandomSource:
-    """Source aléatoire déterministe : renvoie les rolls préprogrammés, dans l'ordre."""
 
     def __init__(self, *rolls: float) -> None:
         self._rolls = list(rolls)
