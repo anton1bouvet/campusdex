@@ -93,3 +93,12 @@ def test_pool_for_rarity_falls_back_down_when_nothing_is_better(make_card):
 def test_pool_for_rarity_fails_when_the_catalog_is_empty():
     with pytest.raises(ValueError):
         pool_for_rarity([], Rarity.COMMON)
+
+
+def test_pick_card_fails_when_the_pool_is_empty():
+    with pytest.raises(ValueError):
+        pick_card([], 0.5)
+
+
+def test_pick_rarity_returns_the_last_rarity_beyond_the_distribution():
+    assert pick_rarity(RARE_OR_BETTER, 2.0) is Rarity.LEGENDARY
