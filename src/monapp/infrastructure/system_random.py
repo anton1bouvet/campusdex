@@ -1,7 +1,9 @@
-import random
+import secrets
+
+from src.monapp.domain.booster import PER_MILLE
 
 
 class SystemRandomSource:
 
     def next_float(self) -> float:
-        return random.random()
+        return secrets.randbelow(PER_MILLE) / PER_MILLE
