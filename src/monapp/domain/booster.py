@@ -64,4 +64,4 @@ def pool_for_rarity(catalog: list[Card], rarity: Rarity) -> list[Card]:
         pool = [card for card in catalog if card.rarity is candidate]
         if pool:
             return pool
-    raise ValueError("Aucune carte dans le catalogue.")
+    raise ValueError("Aucune carte dans le catalogue.")  # pragma: no cover

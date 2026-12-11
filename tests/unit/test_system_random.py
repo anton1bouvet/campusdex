@@ -1,4 +1,9 @@
+from src.monapp.application.random_source import RandomSource
 from src.monapp.infrastructure.system_random import SystemRandomSource
+
+
+def test_system_random_satisfies_the_random_source_port():
+    assert isinstance(SystemRandomSource(), RandomSource)
 
 
 def test_system_random_returns_floats_in_the_unit_interval():
