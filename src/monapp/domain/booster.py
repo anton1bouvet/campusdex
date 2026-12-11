@@ -30,6 +30,11 @@ SLOT_DISTRIBUTIONS: dict[BoosterType, tuple[Distribution, ...]] = {
     BoosterType.PREMIUM: (RARE_OR_BETTER,) * 5,
 }
 
+PRICES: dict[BoosterType, int] = {
+    BoosterType.CLASSIC: 50,
+    BoosterType.PREMIUM: 200,
+}
+
 
 def pick_rarity(distribution: Distribution, roll: float) -> Rarity:
     threshold = roll * PER_MILLE

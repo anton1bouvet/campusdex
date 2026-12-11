@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from enum import Enum
 
 from src.monapp.domain.errors import (
+    InsufficientBalanceError,
     InvalidAmountError,
     InvalidUserError,
     NoDailyRewardError,
@@ -48,6 +49,13 @@ class User:
         if amount <= 0:
             raise InvalidAmountError("Le montant crédité doit être strictement positif.")
         return replace(self, balance=self.balance + amount)
+
+    def debit(self, amount: int) -> "User":
+        if amount <= 0:
+            raise InvalidAmountError("Le montant débité doit être strictement positif.")
+        if self.balance < amount:
+            raise InsufficientBalanceError("Le solde est insuffisant.")
+        return replace(self, balance=self.balance - amount)
 
     def can_claim_daily_reward(self, now: datetime) -> bool:
         if self.last_daily_claim is None:
