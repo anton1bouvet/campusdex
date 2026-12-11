@@ -6,11 +6,16 @@ from fastapi.responses import JSONResponse
 from src.monapp.domain.errors import (
     CardAlreadyExistsError,
     CardNotFoundError,
+    InsufficientBalanceError,
+    InvalidAmountError,
     InvalidCardError,
     InvalidCredentialsError,
     InvalidTokenError,
     InvalidUserError,
+    NoDailyRewardError,
+    NoFreeBoosterError,
     PermissionDeniedError,
+    UnknownBoosterTypeError,
     UserAlreadyExistsError,
     UserNotFoundError,
 )
@@ -38,3 +43,8 @@ def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(PermissionDeniedError, _json_error(403))
     app.add_exception_handler(InvalidCredentialsError, _json_error(401, UNAUTHENTICATED))
     app.add_exception_handler(InvalidTokenError, _json_error(401, UNAUTHENTICATED))
+    app.add_exception_handler(UnknownBoosterTypeError, _json_error(404))
+    app.add_exception_handler(NoFreeBoosterError, _json_error(409))
+    app.add_exception_handler(InsufficientBalanceError, _json_error(409))
+    app.add_exception_handler(NoDailyRewardError, _json_error(409))
+    app.add_exception_handler(InvalidAmountError, _json_error(422))

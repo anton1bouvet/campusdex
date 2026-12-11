@@ -3,6 +3,7 @@ from datetime import datetime
 from pydantic import BaseModel
 
 from src.monapp.application.card_data import CardData
+from src.monapp.domain.booster import BoosterType
 from src.monapp.domain.card import Card, Category, Effect, Rarity, Subject
 from src.monapp.domain.card_instance import CardInstance
 from src.monapp.domain.user import Role, User
@@ -117,6 +118,23 @@ class ProgressResponse(BaseModel):
 
 class GrantCardRequest(BaseModel):
     card_number: int
+
+
+class OpenBoosterRequest(BaseModel):
+    free: bool
+
+
+class BoosterResponse(BaseModel):
+    type: BoosterType
+    price: int
+
+
+class CreditWalletRequest(BaseModel):
+    amount: int
+
+
+class BalanceResponse(BaseModel):
+    balance: int
 
 
 class ErrorResponse(BaseModel):

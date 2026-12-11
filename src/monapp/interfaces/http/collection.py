@@ -68,7 +68,7 @@ def my_progress(user: CurrentUser, container: ContainerDep) -> ProgressResponse:
         403: {"model": ErrorResponse, "description": "Réservé à l'administrateur"},
         404: {"model": ErrorResponse, "description": "Carte ou utilisateur introuvable"},
     },
-    summary="Attribuer une carte (transitoire, avant les boosters)",
+    summary="Attribuer une carte (administration)",
 )
 def grant_card(user_id: str, body: GrantCardRequest, container: ContainerDep) -> InstanceResponse:
     instance = container.grant_card.execute(user_id, body.card_number)

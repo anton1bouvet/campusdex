@@ -26,3 +26,6 @@ def require_admin(user: CurrentUser) -> User:
     if not user.is_admin:
         raise PermissionDeniedError("Droits administrateur requis.")
     return user
+
+
+AdminUser = Annotated[User, Depends(require_admin)]
