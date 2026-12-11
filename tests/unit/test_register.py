@@ -39,3 +39,7 @@ def test_register_stores_nothing_when_password_is_too_short(register, user_repos
     with pytest.raises(InvalidUserError):
         register.execute("thomas", "court")
     assert user_repository.find_by_username("thomas") is None
+
+
+def test_register_grants_the_initial_balance(register):
+    assert register.execute("thomas", "motdepasse1").balance == 500

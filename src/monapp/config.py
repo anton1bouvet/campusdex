@@ -27,9 +27,11 @@ from pathlib import Path
 
 from src.monapp.application.authenticate import Authenticate
 from src.monapp.application.card_repository import CardRepository
+from src.monapp.application.claim_daily_reward import ClaimDailyReward
 from src.monapp.application.clock import Clock
 from src.monapp.application.collection_repository import CollectionRepository
 from src.monapp.application.create_card import CreateCard
+from src.monapp.application.credit_wallet import CreditWallet
 from src.monapp.application.get_card import GetCard
 from src.monapp.application.get_collection import GetCollection
 from src.monapp.application.get_duplicates import GetDuplicates
@@ -136,6 +138,8 @@ class Container:
     get_missing_cards: GetMissingCards
     get_progress: GetProgress
     grant_card: GrantCard
+    credit_wallet: CreditWallet
+    claim_daily_reward: ClaimDailyReward
 
 
 def build_container(adapters: Adapters) -> Container:
@@ -154,6 +158,8 @@ def build_container(adapters: Adapters) -> Container:
         get_missing_cards=GetMissingCards(a.cards, a.collections),
         get_progress=GetProgress(a.cards, a.collections),
         grant_card=GrantCard(a.cards, a.users, a.collections, maker),
+        credit_wallet=CreditWallet(a.users),
+        claim_daily_reward=ClaimDailyReward(a.users, a.clock),
     )
 
 

@@ -3,6 +3,7 @@ from src.monapp.application.id_generator import IdGenerator
 from src.monapp.application.password_hasher import PasswordHasher
 from src.monapp.application.user_repository import UserRepository
 from src.monapp.domain.user import (
+    INITIAL_BALANCE,
     Role,
     User,
     check_password_strength,
@@ -24,6 +25,7 @@ class Register:
             username=normalize_username(username),
             password_hash=self._hasher.hash_password(password),
             role=role,
+            balance=INITIAL_BALANCE,
         )
         self._users.add(user)
         return user

@@ -36,3 +36,11 @@ class UserNotFoundError(Exception):
 
 class InvalidCatalogFileError(Exception):
     """Le fichier catalogue est illisible ou contient une carte invalide."""
+
+
+class InvalidAmountError(ValueError):
+    pass
+
+
+class NoDailyRewardError(Exception):
+    pass
