@@ -1,4 +1,3 @@
-# application/user_repository.py
 from typing import Protocol
 
 from src.monapp.domain.user import User

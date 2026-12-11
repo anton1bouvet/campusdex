@@ -1,4 +1,3 @@
-# application/authenticate.py
 from src.monapp.application.token_service import TokenService
 from src.monapp.application.user_repository import UserRepository
 from src.monapp.domain.errors import InvalidTokenError
@@ -6,7 +5,6 @@ from src.monapp.domain.user import User
 
 
 class Authenticate:
-    """token to user"""
 
     def __init__(self, users: UserRepository, tokens: TokenService) -> None:
         self._users = users

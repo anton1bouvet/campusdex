@@ -1,4 +1,3 @@
-# infrastructure/uuid_id_generator.py
 import uuid
 
 

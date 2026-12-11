@@ -1,4 +1,3 @@
-# application/login.py
 from src.monapp.application.password_hasher import PasswordHasher
 from src.monapp.application.token_service import TokenService
 from src.monapp.application.user_repository import UserRepository
@@ -7,7 +6,6 @@ from src.monapp.domain.user import normalize_username
 
 
 class Login:
-    """Verifies Id + delivers token"""
 
     def __init__(self, users: UserRepository, hasher: PasswordHasher, tokens: TokenService) -> None:
         self._users = users

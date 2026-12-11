@@ -1,4 +1,3 @@
-# application/password_hasher.py
 from typing import Protocol
 
 

@@ -1,4 +1,3 @@
-# infrastructure/system_clock.py
 from datetime import UTC, datetime
 
 

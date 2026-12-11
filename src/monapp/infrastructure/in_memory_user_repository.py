@@ -1,5 +1,3 @@
-"""fake user repository"""
-
 from src.monapp.domain.errors import UserAlreadyExistsError
 from src.monapp.domain.user import User
 

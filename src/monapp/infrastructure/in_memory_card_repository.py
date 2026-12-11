@@ -1,5 +1,3 @@
-"""Fake db for tests"""
-
 from src.monapp.domain.card import Card, Category
 from src.monapp.domain.errors import CardAlreadyExistsError, CardNotFoundError
 
